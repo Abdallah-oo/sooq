@@ -5,17 +5,18 @@ import 'package:go_router/go_router.dart';
 import 'package:sooq/core/routing/routes.dart';
 import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/core/theme/app_text_styles.dart';
-import 'package:sooq/core/utils/app_date.dart';
 import 'package:sooq/core/utils/custom_button.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 import 'package:sooq/core/utils/money.dart';
 import 'package:sooq/core/utils/snack_bar.dart';
 import 'package:sooq/core/widgets/app_network_image.dart';
 import 'package:sooq/core/widgets/message_state.dart';
+import 'package:sooq/core/widgets/resume_refresh.dart';
 import 'package:sooq/features/Orders/data/models/order_item_model.dart';
 import 'package:sooq/features/Orders/data/models/order_model.dart';
 import 'package:sooq/features/Orders/presentation/cubits/order_details_cubit/order_details_cubit.dart';
-import 'package:sooq/features/Orders/presentation/views/widgets/order_status_chip.dart';
+import 'package:sooq/features/Orders/presentation/views/widgets/order_status_hero.dart';
+import 'package:sooq/features/Orders/presentation/views/widgets/order_tracking_card.dart';
 import 'package:sooq/features/Orders/presentation/views/widgets/price_breakdown.dart';
 
 class OrderDetailsView extends StatelessWidget {
@@ -32,10 +33,17 @@ class OrderDetailsView extends StatelessWidget {
         centerTitle: true,
         title: const CustomText(text: 'Order details', style: AppTextStyles.titleLarge),
       ),
-      body: BlocConsumer<OrderDetailsCubit, OrderDetailsState>(
+      body: ResumeRefresh(
+        // Realtime can drop while the app is in the background: reload when the user returns.
+        onResume: () => context.read<OrderDetailsCubit>().fetchOrder(silent: true),
+        child: BlocConsumer<OrderDetailsCubit, OrderDetailsState>(
         listenWhen: (prev, curr) =>
-            curr.actionError != null && prev.actionError != curr.actionError,
-        listener: (context, state) => CustomSnackBar.error(context, state.actionError!),
+            (curr.actionError != null && prev.actionError != curr.actionError) ||
+            (curr.notice != null && prev.notice != curr.notice),
+        listener: (context, state) {
+          if (state.actionError != null) CustomSnackBar.error(context, state.actionError!);
+          if (state.notice != null) CustomSnackBar.info(context, state.notice!);
+        },
         builder: (context, state) {
           final order = state.order;
 
@@ -53,6 +61,7 @@ class OrderDetailsView extends StatelessWidget {
           }
           return _Content(order: order, isCancelling: state.isCancelling);
         },
+      ),
       ),
     );
   }
@@ -95,28 +104,9 @@ class _Content extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
-        _Card(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CustomText(
-                    text: 'Order #${order.orderNumber}',
-                    style: AppTextStyles.titleMedium,
-                  ),
-                  OrderStatusChip(status: order.status),
-                ],
-              ),
-              const Gap(4),
-              CustomText(
-                text: AppDate.dateTime(order.createdAt),
-                style: AppTextStyles.bodySmall,
-              ),
-            ],
-          ),
-        ),
+        OrderStatusHero(order: order),
+        const _SectionTitle('Order tracking'),
+        OrderTrackingCard(order: order),
         const _SectionTitle('Items'),
         _Card(
           child: Column(
