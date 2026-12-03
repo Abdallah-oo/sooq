@@ -39,6 +39,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       (_) => addressResult.fold<String?>((e) => e.message, (_) => null),
     );
     if (error != null) {
+      if (isClosed) return;
       emit(CheckoutState(isLoading: false, loadError: error));
       return;
     }
@@ -48,6 +49,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       (list) => list,
     );
     final OrderQuote? quote = quoteResult.fold((_) => null, (q) => q);
+         if (isClosed) return;
 
     emit(
       CheckoutState(
@@ -60,8 +62,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
 
   void selectAddress(AddressModel address) => emit(state.copyWith(address: address));
 
-  void selectPaymentMethod(PaymentMethod method) =>
-      emit(state.copyWith(paymentMethod: method));
+  void selectPaymentMethod(PaymentMethod method) => emit(state.copyWith(paymentMethod: method));
 
   Future<void> applyPromo(String code) async {
     final trimmed = code.trim();
@@ -101,14 +102,11 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       promoCode: quote.promoCode,
     );
 
-    await result.fold(
-      (e) async {
-        emit(state.copyWith(isPlacing: false, placeError: e.message));
-        // Typical cause: prices changed. Show the customer the new totals.
-        await _refreshQuote();
-      },
-      (order) async => emit(state.copyWith(isPlacing: false, placedOrder: order)),
-    );
+    await result.fold((e) async {
+      emit(state.copyWith(isPlacing: false, placeError: e.message));
+      // Typical cause: prices changed. Show the customer the new totals.
+      await _refreshQuote();
+    }, (order) async => emit(state.copyWith(isPlacing: false, placedOrder: order)));
   }
 
   Future<void> _refreshQuote() async {
