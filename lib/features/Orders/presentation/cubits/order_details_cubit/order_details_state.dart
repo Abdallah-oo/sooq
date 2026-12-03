@@ -7,6 +7,7 @@ class OrderDetailsState {
     this.order,
     this.loadError,
     this.actionError,
+    this.notice,
   });
 
   final bool isLoading;
@@ -19,6 +20,9 @@ class OrderDetailsState {
   /// Transient error shown as a snackbar.
   final String? actionError;
 
+  /// Live status change shown as a snackbar ("Your order is now preparing").
+  final String? notice;
+
   /// Errors reset when not passed (same convention as `HomeState`).
   OrderDetailsState copyWith({
     bool? isLoading,
@@ -26,6 +30,7 @@ class OrderDetailsState {
     OrderModel? order,
     String? loadError,
     String? actionError,
+    String? notice,
   }) {
     return OrderDetailsState(
       isLoading: isLoading ?? this.isLoading,
@@ -33,6 +38,7 @@ class OrderDetailsState {
       order: order ?? this.order,
       loadError: loadError,
       actionError: actionError,
+      notice: notice,
     );
   }
 }
