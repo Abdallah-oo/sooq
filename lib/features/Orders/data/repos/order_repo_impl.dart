@@ -15,6 +15,7 @@ class OrderRepoImpl implements OrderRepo {
 
   static const String _ordersTable = 'orders';
   static const String _ordersWithItems = '*, order_items(*)';
+  static const String _orderWithHistory = '*, order_items(*), order_status_history(*)';
 
   /// Only ids and quantities leave the device: prices are decided by the server.
   List<Map<String, dynamic>> _payload(List<CartItem> items) => [
@@ -63,7 +64,6 @@ class OrderRepoImpl implements OrderRepo {
       );
       return Right(OrderModel.fromJson(Map<String, dynamic>.from(response as Map)));
     } catch (e) {
-      print('Error In payment with wallet : $e');
       return Left(SupabaseErrorHandler.handleSupabaseError(e));
     }
   }
@@ -88,7 +88,11 @@ class OrderRepoImpl implements OrderRepo {
   @override
   Future<Either<SupabaseError, OrderModel>> getOrder(String id) async {
     try {
-      final row = await _client.from(_ordersTable).select(_ordersWithItems).eq('id', id).single();
+      final row = await _client
+          .from(_ordersTable)
+          .select(_orderWithHistory)
+          .eq('id', id)
+          .single();
       return Right(OrderModel.fromJson(row));
     } catch (e) {
       return Left(SupabaseErrorHandler.handleSupabaseError(e));

@@ -19,7 +19,6 @@ class PaymentRepoImpl implements PaymentRepo {
       );
       return Right(PaymentSession.fromJson(Map<String, dynamic>.from(response.data as Map)));
     } catch (e) {
-      print('wallet error is : $e');
       return Left(SupabaseErrorHandler.handleSupabaseError(e));
     }
   }

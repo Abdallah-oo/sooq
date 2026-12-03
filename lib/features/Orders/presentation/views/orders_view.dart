@@ -8,6 +8,7 @@ import 'package:sooq/core/theme/app_text_styles.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 import 'package:sooq/core/utils/snack_bar.dart';
 import 'package:sooq/core/widgets/message_state.dart';
+import 'package:sooq/core/widgets/resume_refresh.dart';
 import 'package:sooq/features/Orders/presentation/cubits/orders_cubit/orders_cubit.dart';
 import 'package:sooq/features/Orders/presentation/views/widgets/order_card.dart';
 
@@ -25,7 +26,9 @@ class OrdersView extends StatelessWidget {
         centerTitle: true,
         title: const CustomText(text: 'My Orders', style: AppTextStyles.titleLarge),
       ),
-      body: BlocConsumer<OrdersCubit, OrdersState>(
+      body: ResumeRefresh(
+        onResume: () => context.read<OrdersCubit>().fetchOrders(silent: true),
+        child: BlocConsumer<OrdersCubit, OrdersState>(
         listenWhen: (prev, curr) =>
             curr.actionError != null && prev.actionError != curr.actionError,
         listener: (context, state) => CustomSnackBar.error(context, state.actionError!),
@@ -73,6 +76,7 @@ class OrdersView extends StatelessWidget {
             ),
           );
         },
+      ),
       ),
     );
   }

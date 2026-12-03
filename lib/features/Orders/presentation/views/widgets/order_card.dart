@@ -5,7 +5,9 @@ import 'package:sooq/core/theme/app_text_styles.dart';
 import 'package:sooq/core/utils/app_date.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 import 'package:sooq/core/utils/money.dart';
+import 'package:sooq/features/Orders/data/models/order_enums.dart';
 import 'package:sooq/features/Orders/data/models/order_model.dart';
+import 'package:sooq/features/Orders/presentation/views/widgets/order_progress_bar.dart';
 import 'package:sooq/features/Orders/presentation/views/widgets/order_status_chip.dart';
 
 class OrderCard extends StatelessWidget {
@@ -44,6 +46,11 @@ class OrderCard extends StatelessWidget {
                 text: AppDate.dateTime(order.createdAt),
                 style: AppTextStyles.bodySmall,
               ),
+              // Live progress for orders that are still on their way.
+              if (order.status != OrderStatus.delivered && order.status != OrderStatus.cancelled) ...[
+                const Gap(10),
+                OrderProgressBar(status: order.status, compact: true),
+              ],
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Divider(color: AppColors.border, thickness: 1, height: 1),

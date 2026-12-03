@@ -31,6 +31,7 @@ import 'package:sooq/features/Home/presentation/views/category_products_view.dar
 import 'package:sooq/features/On_Boarding/presentation/views/onboarding_view.dart';
 import 'package:sooq/features/Orders/data/models/order_model.dart';
 import 'package:sooq/features/Orders/data/repos/order_repo.dart';
+import 'package:sooq/features/Orders/data/services/order_realtime_service.dart';
 import 'package:sooq/features/Orders/presentation/cubits/order_details_cubit/order_details_cubit.dart';
 import 'package:sooq/features/Orders/presentation/cubits/orders_cubit/orders_cubit.dart';
 import 'package:sooq/features/Orders/presentation/views/order_details_view.dart';
@@ -217,7 +218,7 @@ abstract class AppRouter {
         path: Routes.orders,
         pageBuilder: (context, state) => _fadePage(
           BlocProvider(
-            create: (_) => OrdersCubit(getIt<OrderRepo>())..fetchOrders(),
+            create: (_) => OrdersCubit(getIt<OrderRepo>(), getIt<OrderRealtimeService>())..fetchOrders(),
             child: const OrdersView(),
           ),
         ),
@@ -230,7 +231,11 @@ abstract class AppRouter {
           final orderId = state.extra as String;
           return _fadePage(
             BlocProvider(
-              create: (_) => OrderDetailsCubit(getIt<OrderRepo>(), orderId)..fetchOrder(),
+              create: (_) => OrderDetailsCubit(
+                getIt<OrderRepo>(),
+                getIt<OrderRealtimeService>(),
+                orderId,
+              )..fetchOrder(),
               child: const OrderDetailsView(),
             ),
           );
