@@ -1,4 +1,5 @@
 import 'package:sooq/features/Orders/data/models/order_enums.dart';
+import 'package:sooq/features/Orders/data/models/order_history_entry.dart';
 import 'package:sooq/features/Orders/data/models/order_item_model.dart';
 
 class OrderModel {
@@ -23,6 +24,7 @@ class OrderModel {
     this.addressApartment,
     this.deliveryNotes,
     this.items = const [],
+    this.history = const [],
   });
 
   final String id;
@@ -52,8 +54,12 @@ class OrderModel {
   /// that did not select `order_items`.
   final List<OrderItemModel> items;
 
+  /// Status changes, oldest first. Only loaded by the details query.
+  final List<OrderHistoryEntry> history;
+
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     final rawItems = json['order_items'];
+    final rawHistory = json['order_status_history'];
 
     return OrderModel(
       id: json['id'] as String,
@@ -79,6 +85,12 @@ class OrderModel {
           ? rawItems
                 .map((e) => OrderItemModel.fromJson(Map<String, dynamic>.from(e as Map)))
                 .toList()
+          : const [],
+      history: rawHistory is List
+          ? (rawHistory
+                .map((e) => OrderHistoryEntry.fromJson(Map<String, dynamic>.from(e as Map)))
+                .toList()
+              ..sort((a, b) => a.createdAt.compareTo(b.createdAt)))
           : const [],
     );
   }
