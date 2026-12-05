@@ -7,13 +7,30 @@ import 'package:sooq/core/theme/app_text_styles.dart';
 import 'package:sooq/core/utils/custom_button.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 import 'package:sooq/core/utils/money.dart';
+import 'package:sooq/core/widgets/notification_permission_sheet.dart';
 import 'package:sooq/features/Orders/data/models/order_enums.dart';
 import 'package:sooq/features/Orders/data/models/order_model.dart';
 
-class OrderSuccessView extends StatelessWidget {
+class OrderSuccessView extends StatefulWidget {
   const OrderSuccessView({super.key, required this.order});
 
   final OrderModel order;
+
+  @override
+  State<OrderSuccessView> createState() => _OrderSuccessViewState();
+}
+
+class _OrderSuccessViewState extends State<OrderSuccessView> {
+  OrderModel get order => widget.order;
+
+  @override
+  void initState() {
+    super.initState();
+    // The best moment to ask: the customer just placed an order and wants to know what happens next.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) NotificationPermissionSheet.showIfNeeded(context);
+    });
+  }
 
   void _continueShopping(BuildContext context) => context.go(Routes.root);
 
