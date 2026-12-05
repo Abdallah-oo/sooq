@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sooq/core/routing/routes.dart';
 import 'package:sooq/core/config/map_config.dart';
+import 'package:sooq/core/services/notifications/viewed_order_tracker.dart';
 import 'package:sooq/core/utils/di/get_it.dart';
 import 'package:sooq/features/Address/data/repos/address_repo.dart';
 import 'package:sooq/features/Address/data/services/geocoding_service.dart';
@@ -234,6 +235,7 @@ abstract class AppRouter {
               create: (_) => OrderDetailsCubit(
                 getIt<OrderRepo>(),
                 getIt<OrderRealtimeService>(),
+                getIt<ViewedOrderTracker>(),
                 orderId,
               )..fetchOrder(),
               child: const OrderDetailsView(),

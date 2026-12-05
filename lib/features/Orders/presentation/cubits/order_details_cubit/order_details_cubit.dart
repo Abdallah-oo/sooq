@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sooq/core/services/notifications/viewed_order_tracker.dart';
 import 'package:sooq/features/Orders/data/models/order_enums.dart';
 import 'package:sooq/features/Orders/data/models/order_model.dart';
 import 'package:sooq/features/Orders/data/repos/order_repo.dart';
@@ -9,8 +10,15 @@ import 'package:sooq/features/Orders/data/services/order_realtime_service.dart';
 part 'order_details_state.dart';
 
 class OrderDetailsCubit extends Cubit<OrderDetailsState> {
-  OrderDetailsCubit(this._repo, OrderRealtimeService realtime, this._orderId)
-    : super(const OrderDetailsState(isLoading: true)) {
+  OrderDetailsCubit(
+    this._repo,
+    OrderRealtimeService realtime,
+    this._tracker,
+    this._orderId,
+  ) : super(const OrderDetailsState(isLoading: true)) {
+    // While this screen is open, a push about the same order is not shown on top of it.
+    _tracker.open(_orderId);
+
     // Live tracking: reload when the store (or the payment webhook) changes THIS order.
     _realtimeSub = realtime.changes
         .where((change) => change.id == _orderId)
@@ -18,6 +26,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsState> {
   }
 
   final OrderRepo _repo;
+  final ViewedOrderTracker _tracker;
   final String _orderId;
   late final StreamSubscription<OrderChange> _realtimeSub;
 
@@ -77,6 +86,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsState> {
 
   @override
   Future<void> close() {
+    _tracker.close(_orderId);
     _realtimeSub.cancel();
     return super.close();
   }
