@@ -1,8 +1,10 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sooq/core/services/notifications/push_notification_service.dart';
 import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/core/theme/app_text_styles.dart';
+import 'package:sooq/core/utils/di/get_it.dart';
 import 'package:sooq/features/Favorite/presentation/cubit/favorites_cubit.dart';
 import 'package:sooq/features/Favorite/presentation/views/favorite_view.dart';
 import 'package:sooq/features/Home/presentation/views/home_view.dart';
@@ -27,6 +29,13 @@ class _RootState extends State<Root> {
     _NavItem(Icons.search, Icons.search_outlined, 'Search'),
     _NavItem(Icons.person, Icons.person_outline, 'Profile'),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    // Root only exists for signed-in customers: make sure this phone can receive order updates.
+    getIt<PushNotificationService>().registerDevice();
+  }
 
   void onTap(int index) {
     if (index == currentIndex) return;

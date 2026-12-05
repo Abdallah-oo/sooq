@@ -1,4 +1,6 @@
 import 'package:get_it/get_it.dart';
+import 'package:sooq/core/services/notifications/push_notification_service.dart';
+import 'package:sooq/core/services/notifications/viewed_order_tracker.dart';
 import 'package:sooq/core/services/supabase/supabase_auth_services.dart';
 import 'package:sooq/core/services/supabase/supabase_client.dart';
 import 'package:sooq/features/Address/data/repos/address_repo.dart';
@@ -24,7 +26,13 @@ final getIt = GetIt.instance;
 void setUpGetIt() {
   getIt.registerLazySingleton<SupabaseClient>(() => SupabaseClientManager.client);
   getIt.registerLazySingleton<AuthService>(() => AuthService(getIt<SupabaseClient>()));
-  getIt.registerLazySingleton<AuthRepo>(() => AuthRepoImpl(getIt<AuthService>()));
+getIt.registerLazySingleton<PushNotificationService>(
+    () => PushNotificationService(getIt<SupabaseClient>()),
+    dispose: (service) => service.dispose(),
+  );
+  getIt.registerLazySingleton<AuthRepo>(
+    () => AuthRepoImpl(getIt<AuthService>(), getIt<PushNotificationService>()),
+  );
   getIt.registerLazySingleton<AddressRepo>(() => AddressRepoImpl(getIt<SupabaseClient>()));
   getIt.registerLazySingleton<LocationService>(() => GeolocatorLocationService());
   getIt.registerLazySingleton<GeocodingService>(() => NominatimGeocodingService());
@@ -37,4 +45,5 @@ void setUpGetIt() {
   getIt.registerLazySingleton<CategoryProductsRepo>(
     () => CategoryProductRepoImpl(getIt<SupabaseClient>(), ProductsLocalDataSource()),
   );
+  getIt.registerLazySingleton<ViewedOrderTracker>(() => ViewedOrderTracker());
 }
