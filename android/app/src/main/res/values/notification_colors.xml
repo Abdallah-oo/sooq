@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accent of the notification icon (Sooq green). -->
+    <color name="notification_accent">#08650B</color>
+</resources>
