@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "303612323154",
+    "project_id": "sooq-512d7",
+    "storage_bucket": "sooq-512d7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:303612323154:android:65adea748783f877ba868b",
+        "android_client_info": {
+          "package_name": "com.abdallah.sooq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMOOhvN6ROwuFtRPgFXbiFyQ1qprZUpzA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
