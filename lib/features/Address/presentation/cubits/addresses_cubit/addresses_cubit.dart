@@ -18,26 +18,29 @@ class AddressesCubit extends Cubit<AddressesState> {
     result.fold(
       (e) => emit(
         silent
-            ? state.copyWith(isMutating: false, actionError: e.message)
-            : state.copyWith(isLoading: false, isMutating: false, loadError: e.message),
+            ? state.copyWith(isMutating: false, actionError: e.message, )
+            : state.copyWith(isLoading: false, isMutating: false, loadError: e.message,
+                
+              ),
       ),
-      (list) => emit(state.copyWith(isLoading: false, isMutating: false, addresses: list)),
+      (list) => emit(state.copyWith(isLoading: false, isMutating: false, addresses: list, )),
     );
   }
 
-  Future<void> deleteAddress(String id) async {
+  Future<void> deleteAddress(String id , bool isDefault) async {
     if (state.isMutating) return;
     emit(state.copyWith(isMutating: true));
 
-    final result = await _repo.deleteAddress(id);
+    final result = await _repo.deleteAddress(id, isDefault);
     await result.fold(
-      (e) async => emit(state.copyWith(isMutating: false, actionError: e.message)),
+      (e) async => emit(state.copyWith(isMutating: false, actionError: e.message,)),
       (_) => fetchAddresses(silent: true),
     );
   }
 
   Future<void> setDefault(String id) async {
     if (state.isMutating) return;
+
     emit(state.copyWith(isMutating: true));
 
     final result = await _repo.setDefault(id);

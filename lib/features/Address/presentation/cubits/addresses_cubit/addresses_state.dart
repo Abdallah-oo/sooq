@@ -7,6 +7,7 @@ class AddressesState {
     this.addresses = const [],
     this.loadError,
     this.actionError,
+  
   });
 
   /// First load / retry (full-screen spinner).
@@ -22,13 +23,19 @@ class AddressesState {
   /// Transient error shown as a snackbar; the list stays visible.
   final String? actionError;
 
+
   AddressModel? get defaultAddress {
     for (final address in addresses) {
       if (address.isDefault) return address;
     }
     return null;
   }
-
+    AddressModel? get current {
+    for (final address in addresses) {
+      if (address.isDefault) return address;
+    }
+    return addresses.isEmpty ? null : addresses.first;
+  }
   /// Errors reset when not passed (same convention as `HomeState`).
   AddressesState copyWith({
     bool? isLoading,
@@ -36,6 +43,7 @@ class AddressesState {
     List<AddressModel>? addresses,
     String? loadError,
     String? actionError,
+
   }) {
     return AddressesState(
       isLoading: isLoading ?? this.isLoading,
@@ -43,6 +51,7 @@ class AddressesState {
       addresses: addresses ?? this.addresses,
       loadError: loadError,
       actionError: actionError,
+
     );
   }
 }
