@@ -7,6 +7,7 @@ import 'package:sooq/features/Address/data/repos/address_repo.dart';
 import 'package:sooq/features/Address/data/repos/address_repo_impl.dart';
 import 'package:sooq/features/Address/data/services/geocoding_service.dart';
 import 'package:sooq/features/Address/data/services/location_service.dart';
+import 'package:sooq/features/Address/presentation/cubits/addresses_cubit/addresses_cubit.dart';
 import 'package:sooq/features/Auth/data/repos/auth_repo.dart';
 import 'package:sooq/features/Auth/data/repos/auth_repo_impl.dart';
 import 'package:sooq/features/Home/data/local/products_local_data_source.dart';
@@ -46,4 +47,5 @@ getIt.registerLazySingleton<PushNotificationService>(
     () => CategoryProductRepoImpl(getIt<SupabaseClient>(), ProductsLocalDataSource()),
   );
   getIt.registerLazySingleton<ViewedOrderTracker>(() => ViewedOrderTracker());
+  getIt.registerLazySingleton<AddressesCubit>(() => AddressesCubit(getIt<AddressRepo>()));
 }

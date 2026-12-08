@@ -107,6 +107,7 @@ abstract class AppRouter {
               BlocProvider(create: (_) => HomeCubit(getIt<HomeRepo>())..fetchHomeData()),
               // Used by Profile -> Logout
               BlocProvider(create: (_) => AuthCubit(getIt<AuthRepo>())),
+              BlocProvider(create: (_) => getIt<AddressesCubit>()..fetchAddresses()),
             ],
             child: const Root(),
           ),
@@ -133,12 +134,10 @@ abstract class AppRouter {
         path: Routes.addresses,
         pageBuilder: (context, state) {
           final selectMode = (state.extra as bool?) ?? false;
-          return _fadePage(
-            BlocProvider(
-              create: (_) => AddressesCubit(getIt<AddressRepo>())..fetchAddresses(),
-              child: AddressesView(selectMode: selectMode),
-            ),
-          );
+          return _fadePage(BlocProvider.value(
+            value: getIt<AddressesCubit>(),
+            child: AddressesView(selectMode: selectMode),
+          ));
         },
       ),
 
@@ -219,7 +218,8 @@ abstract class AppRouter {
         path: Routes.orders,
         pageBuilder: (context, state) => _fadePage(
           BlocProvider(
-            create: (_) => OrdersCubit(getIt<OrderRepo>(), getIt<OrderRealtimeService>())..fetchOrders(),
+            create: (_) =>
+                OrdersCubit(getIt<OrderRepo>(), getIt<OrderRealtimeService>())..fetchOrders(),
             child: const OrdersView(),
           ),
         ),
