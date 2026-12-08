@@ -10,8 +10,8 @@ abstract interface class AddressRepo {
 
   Future<Either<SupabaseError, AddressModel>> updateAddress(AddressModel address);
 
-  Future<Either<SupabaseError, Unit>> deleteAddress(String id);
+  Future<Either<SupabaseError, Unit>> deleteAddress(String id, bool isDefault);
 
   /// The DB trigger un-marks the previous default.
-  Future<Either<SupabaseError, Unit>> setDefault(String id);
+  Future<Either<SupabaseError, Unit>> setDefault(String id );
 }
