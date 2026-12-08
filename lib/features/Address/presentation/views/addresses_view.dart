@@ -14,8 +14,6 @@ import 'package:sooq/features/Address/presentation/cubits/addresses_cubit/addres
 import 'package:sooq/features/Address/presentation/route_args/address_route_args.dart';
 import 'package:sooq/features/Address/presentation/views/widgets/address_card.dart';
 
-/// My Addresses. With [selectMode] (used by checkout) tapping a card pops
-/// the screen returning the chosen [AddressModel].
 class AddressesView extends StatelessWidget {
   const AddressesView({super.key, this.selectMode = false});
 
@@ -136,7 +134,7 @@ class AddressesView extends StatelessWidget {
       case AddressMenuAction.delete:
         final confirmed = await _confirmDelete(context, address);
         if (confirmed && context.mounted) {
-          await context.read<AddressesCubit>().deleteAddress(address.id);
+          await context.read<AddressesCubit>().deleteAddress(address.id, address.isDefault);
         }
     }
   }
