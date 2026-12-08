@@ -14,9 +14,11 @@ class AddressRepoImpl implements AddressRepo {
   @override
   Future<Either<SupabaseError, List<AddressModel>>> getAddresses() async {
     try {
+      final userId = _client.auth.currentUser!.id;
       final response = await _client
           .from(_table)
           .select()
+          .eq('user_id', userId)
           .order('is_default', ascending: false)
           .order('created_at', ascending: false);
 
@@ -32,6 +34,14 @@ class AddressRepoImpl implements AddressRepo {
   @override
   Future<Either<SupabaseError, AddressModel>> addAddress(AddressModel address) async {
     try {
+      if (address.isDefault) {
+        final userId = _client.auth.currentUser!.id;
+        await _client
+            .from(_table)
+            .update({'is_default': false})
+            .eq('user_id', userId)
+            .eq('is_default', true);
+      }
       final row = await _client.from(_table).insert(address.toJson()).select().single();
       return Right(AddressModel.fromJson(row));
     } catch (e) {
@@ -42,6 +52,14 @@ class AddressRepoImpl implements AddressRepo {
   @override
   Future<Either<SupabaseError, AddressModel>> updateAddress(AddressModel address) async {
     try {
+      if (address.isDefault) {
+        final userId = _client.auth.currentUser!.id;
+        await _client
+            .from(_table)
+            .update({'is_default': false})
+            .eq('user_id', userId)
+            .eq('is_default', true);
+      }
       final row = await _client
           .from(_table)
           .update(address.toJson())
@@ -55,9 +73,19 @@ class AddressRepoImpl implements AddressRepo {
   }
 
   @override
-  Future<Either<SupabaseError, Unit>> deleteAddress(String id) async {
+  Future<Either<SupabaseError, Unit>> deleteAddress(String id, bool isDefault) async {
     try {
       await _client.from(_table).delete().eq('id', id);
+      if (isDefault) {
+        final userId = _client.auth.currentUser!.id;
+        await _client
+            .from(_table)
+            .update({'is_default': true})
+            .eq('user_id', userId)
+            .order('created_at', ascending: false)
+            .limit(1);
+      }
+
       return const Right(unit);
     } catch (e) {
       return Left(SupabaseErrorHandler.handleSupabaseError(e));
@@ -67,6 +95,12 @@ class AddressRepoImpl implements AddressRepo {
   @override
   Future<Either<SupabaseError, Unit>> setDefault(String id) async {
     try {
+      final userId = _client.auth.currentUser!.id;
+      await _client
+          .from(_table)
+          .update({'is_default': false})
+          .eq('user_id', userId)
+          .eq('is_default', true);
       await _client.from(_table).update({'is_default': true}).eq('id', id);
       return const Right(unit);
     } catch (e) {
