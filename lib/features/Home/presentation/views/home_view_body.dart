@@ -8,6 +8,7 @@ import 'package:sooq/core/extensions/responsive.dart';
 import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/core/theme/app_text_styles.dart';
 import 'package:sooq/core/utils/custom_text.dart';
+import 'package:sooq/features/Cart/presentation/cubits/cart_cubit.dart';
 import 'package:sooq/features/Home/data/models/product_model.dart';
 import 'package:sooq/features/Home/presentation/cubits/home_cubit/home_cubit.dart';
 import 'package:sooq/features/Home/presentation/views/widgets/cart_bar.dart';
@@ -40,16 +41,25 @@ class HomeViewBody extends StatelessWidget {
                         },
                       ),
 
-                      const Gap(28),
+                      const Gap(20),
 
                       // ── Categories + Products ──
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CategorySection(),
-                          Gap(28),
-                          ProductsSection(),
-                          Gap(200), // space for cart bar
+                          const CategorySection(),
+                          const Gap(28),
+                          const ProductsSection(),
+                          BlocBuilder<CartCubit, CartState>(
+                            builder: (context, state) {
+                              final isEmpty = state.items.isEmpty;
+                              if (isEmpty) {
+                                return const Gap(100);
+                              } else {
+                                return const Gap(190);
+                              }
+                            },
+                          ), // space for cart bar
                         ],
                       ),
                     ],
@@ -195,7 +205,7 @@ class _HomeViewBodyLoading extends StatelessWidget {
               ],
             ),
           ),
-          const Positioned(bottom: 100, left: 10, right: 10, child: CartBar()),
+          const Positioned(bottom: 50, left: 10, right: 10, child: CartBar()),
         ],
       ),
     );

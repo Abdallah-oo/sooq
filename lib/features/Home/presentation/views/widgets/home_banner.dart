@@ -19,10 +19,10 @@ class HomeBanner extends StatelessWidget {
         autoPlay: true,
         autoPlayCurve: Curves.fastOutSlowIn,
         enlargeCenterPage: true,
-        viewportFraction: 0.7,
-        autoPlayInterval: const Duration(seconds: 3),
+        viewportFraction: 0.55,
+        autoPlayInterval: const Duration(seconds: 4),
         enableInfiniteScroll: true,
-        autoPlayAnimationDuration: const Duration(milliseconds: 500),
+        autoPlayAnimationDuration: const Duration(milliseconds: 1000),
       ),
     );
   }

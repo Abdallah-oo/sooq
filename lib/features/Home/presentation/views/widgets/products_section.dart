@@ -139,7 +139,7 @@ class _BuildProductsListState extends State<_BuildProductsList> {
     final itemCount = widget.products.length + (widget.products.isEmpty ? 0 : 1);
 
     return SizedBox(
-      height: context.screenHeight * 0.28,
+      height: 220,
       child: ListView.builder(
         controller: _scrollController,
         scrollDirection: Axis.horizontal,
