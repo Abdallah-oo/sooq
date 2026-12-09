@@ -21,7 +21,7 @@ class ProductCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       borderRadius: BorderRadius.circular(16),
       child: Container(
-        width: 150,
+        width: 155,
         margin: const EdgeInsets.only(right: 12),
         decoration: BoxDecoration(
           color: AppColors.surface,
@@ -29,6 +29,7 @@ class ProductCard extends StatelessWidget {
           boxShadow: AppColors.shadowMd,
         ),
         child: Column(
+
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // ProductModel image
@@ -39,7 +40,7 @@ class ProductCard extends StatelessWidget {
                   Container(
                     height: 110,
                     width: double.infinity,
-                    color: AppColors.white,
+                    color: AppColors.primaryLight.withOpacity(0.2),
                     padding: const EdgeInsets.all(12),
                     child: AppNetworkImage(product.imageUrl, cacheWidth: 300),
                   ),
@@ -73,10 +74,10 @@ class ProductCard extends StatelessWidget {
                       const Gap(3),
                       CustomText(
                         text: product.rating.toStringAsFixed(1),
-                        style: AppTextStyles.bodySmall,
+                        style: AppTextStyles.bodySmall.copyWith(color: AppColors.secondary),
                       ),
                       const Gap(4),
-                      CustomText(text: '(${product.votes})', style: AppTextStyles.caption),
+                      CustomText(text: '(${product.votes})', style: AppTextStyles.caption.copyWith(color: AppColors.secondaryText)),
                     ],
                   ),
                   const Gap(8),
