@@ -20,18 +20,20 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
   final List<Map<String, String>> pages = [
     {
       'image': 'assets/img/onboarding/b1.webp',
-      'title': 'Pure Freshness Daily',
-      'subtitle': 'Premium-quality groceries, fresh produce, and essentials delivered to your doorstep with care.',
+      'title': 'Shop Smart, Anytime',
+      'subtitle': 'Explore a wide range of products and get everything you need, all in one place.',
     },
     {
       'image': 'assets/img/onboarding/b2.webp',
-      'title': 'Instant Delivery Experience',
-      'subtitle': 'From order to doorstep in record time — seamless, fast, and always reliable.',
+      'title': 'Fast Delivery, Live Tracking',
+      'subtitle':
+          'Enjoy fast and reliable delivery while tracking your order every step of the way.',
     },
     {
       'image': 'assets/img/onboarding/b3.webp',
-      'title': 'Everything You Need',
-      'subtitle': 'A complete hypermarket experience in one elegant app — food, essentials, and more.',
+      'title': 'Flexible & Secure Payments',
+      'subtitle':
+          'Pay your way with cards, Paymob, and electronic wallets for a smooth checkout experience.',
     },
   ];
 
@@ -62,7 +64,7 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
           },
           itemBuilder: (context, index) {
             return AnimatedSwitcher(
-               duration: const Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
               child: BuildPage(
                 index: index,
                 pages: pages,
@@ -74,9 +76,10 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
           },
         ),
         Positioned(
-            top: 10,
-            right: 10,
-            child: SafeArea(child:GestureDetector(
+          top: 10,
+          right: 10,
+          child: SafeArea(
+            child: GestureDetector(
               onTap: () {
                 context.pushReplacement(Routes.login);
               },
@@ -86,15 +89,11 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
                   color: AppColors.black.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(15),
                 ),
-                child: const CustomText(
-                  text: 'Skip',
-                  style: AppTextStyles.button,
-                ),
+                child: const CustomText(text: 'Skip', style: AppTextStyles.button),
               ),
-            ),),
+            ),
           ),
-
-
+        ),
       ],
     );
   }
