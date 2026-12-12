@@ -18,8 +18,12 @@ class SearchFilterSheet extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) =>
-          BlocProvider.value(value: cubit, child: const SearchFilterSheet()),
+      builder: (_) => MultiBlocProvider(
+        providers: [BlocProvider.value(value: cubit),
+        BlocProvider.value(value: context.read<HomeCubit>(), )
+        ],
+        child: const SearchFilterSheet(),
+      ),
     );
   }
 
@@ -115,17 +119,12 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const CustomText(
-                      text: 'Filters',
-                      style: AppTextStyles.titleLarge,
-                    ),
+                    const CustomText(text: 'Filters', style: AppTextStyles.titleLarge),
                     TextButton(
                       onPressed: _reset,
                       child: CustomText(
                         text: 'Reset all',
-                        style: AppTextStyles.labelMedium.copyWith(
-                          color: AppColors.error,
-                        ),
+                        style: AppTextStyles.labelMedium.copyWith(color: AppColors.error),
                       ),
                     ),
                   ],
@@ -153,27 +152,18 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                             onTap: () => _sortBy.value = sort,
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 180),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 9,
-                              ),
+                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                               decoration: BoxDecoration(
-                                color: selected
-                                    ? AppColors.primary
-                                    : AppColors.surface,
+                                color: selected ? AppColors.primary : AppColors.surface,
                                 borderRadius: BorderRadius.circular(24),
                                 border: Border.all(
-                                  color: selected
-                                      ? AppColors.primary
-                                      : AppColors.border,
+                                  color: selected ? AppColors.primary : AppColors.border,
                                 ),
                               ),
                               child: CustomText(
                                 text: _sortLabel(sort),
                                 style: AppTextStyles.labelMedium.copyWith(
-                                  color: selected
-                                      ? AppColors.white
-                                      : AppColors.secondaryText,
+                                  color: selected ? AppColors.white : AppColors.secondaryText,
                                 ),
                               ),
                             ),
@@ -215,20 +205,14 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                     Row(
                       children: [
                         Expanded(
-                          child: _PriceField(
-                            controller: _minPriceCtrl,
-                            hint: 'Min \$',
-                          ),
+                          child: _PriceField(controller: _minPriceCtrl, hint: 'Min \$'),
                         ),
                         const Padding(
                           padding: EdgeInsets.symmetric(horizontal: 12),
                           child: Text('–', style: AppTextStyles.bodyMedium),
                         ),
                         Expanded(
-                          child: _PriceField(
-                            controller: _maxPriceCtrl,
-                            hint: 'Max \$',
-                          ),
+                          child: _PriceField(controller: _maxPriceCtrl, hint: 'Max \$'),
                         ),
                       ],
                     ),
@@ -244,25 +228,19 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                           final rating = star.toDouble();
                           final selected = currentRating == rating;
                           return GestureDetector(
-                            onTap: () =>
-                                _minRating.value = selected ? null : rating,
+                            onTap: () => _minRating.value = selected ? null : rating,
                             child: Padding(
                               padding: const EdgeInsets.only(bottom: 8),
                               child: AnimatedContainer(
                                 duration: const Duration(milliseconds: 180),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                  vertical: 10,
-                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                                 decoration: BoxDecoration(
                                   color: selected
                                       ? AppColors.primaryLight.withOpacity(0.4)
                                       : AppColors.surface,
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: selected
-                                        ? AppColors.primary
-                                        : AppColors.border,
+                                    color: selected ? AppColors.primary : AppColors.border,
                                     width: selected ? 1.5 : 1,
                                   ),
                                 ),
@@ -271,18 +249,13 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                                     ...List.generate(
                                       5,
                                       (i) => Icon(
-                                        i < star
-                                            ? Icons.star_rounded
-                                            : Icons.star_outline_rounded,
+                                        i < star ? Icons.star_rounded : Icons.star_outline_rounded,
                                         size: 18,
                                         color: const Color(0xFFFFA726),
                                       ),
                                     ),
                                     const SizedBox(width: 8),
-                                    const Text(
-                                      '& up',
-                                      style: AppTextStyles.bodyMedium,
-                                    ),
+                                    const Text('& up', style: AppTextStyles.bodyMedium),
                                     if (selected) ...[
                                       const Spacer(),
                                       const Icon(
@@ -311,9 +284,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                   onPressed: _apply,
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('Apply Filters', style: AppTextStyles.button),
-                    ],
+                    children: [Text('Apply Filters', style: AppTextStyles.button)],
                   ),
                 ),
               ),
@@ -340,16 +311,11 @@ class _SectionHeader extends StatelessWidget {
   final String title;
 
   @override
-  Widget build(BuildContext context) =>
-      CustomText(text: title, style: AppTextStyles.titleSmall);
+  Widget build(BuildContext context) => CustomText(text: title, style: AppTextStyles.titleSmall);
 }
 
 class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
+  const _CategoryChip({required this.label, required this.selected, required this.onTap});
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -364,9 +330,7 @@ class _CategoryChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? AppColors.primary : AppColors.surface,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(
-            color: selected ? AppColors.primary : AppColors.border,
-          ),
+          border: Border.all(color: selected ? AppColors.primary : AppColors.border),
         ),
         child: CustomText(
           text: label,
@@ -402,10 +366,7 @@ class _PriceField extends StatelessWidget {
           hintText: hint,
           hintStyle: AppTextStyles.bodyMedium,
           border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 14,
-            vertical: 12,
-          ),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         ),
       ),
     );
