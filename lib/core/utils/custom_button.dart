@@ -25,15 +25,13 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: onPressed,
-  style: ButtonStyle(
-        elevation: WidgetStateProperty.all(0), // مهم
+      style: ButtonStyle(
+        elevation: WidgetStateProperty.all(0),
         surfaceTintColor: WidgetStateProperty.all(Colors.transparent),
 
         overlayColor: WidgetStateProperty.all(Colors.transparent),
 
-        backgroundColor: WidgetStateProperty.all(
-          color ?? AppColors.primary,
-        ),
+        backgroundColor: WidgetStateProperty.all(color ?? AppColors.primary),
 
         padding: WidgetStateProperty.all(padding ?? const EdgeInsets.symmetric(vertical: 10)),
 

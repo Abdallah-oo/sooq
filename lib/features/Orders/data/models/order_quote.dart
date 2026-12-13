@@ -1,4 +1,3 @@
-/// Server-calculated pricing for the current cart (`quote_order` RPC).
 class OrderQuote {
   const OrderQuote({
     required this.subtotal,
@@ -17,11 +16,7 @@ class OrderQuote {
   final double deliveryFee;
   final double total;
   final double freeDeliveryThreshold;
-
-  /// From `app_settings.currency_code` (online payment needs EGP).
   final String currencyCode;
-
-  /// The promo code the server accepted (null when none is applied).
   final String? promoCode;
 
   factory OrderQuote.fromJson(Map<String, dynamic> json) {
@@ -37,8 +32,7 @@ class OrderQuote {
     );
   }
 
-  /// How much more the customer must add to get free delivery (0 when free).
-  double get remainingForFreeDelivery {
+   double get remainingForFreeDelivery {
     if (deliveryFee <= 0) return 0;
     final remaining = freeDeliveryThreshold - (subtotal - discountAmount);
     return remaining > 0 ? remaining : 0;

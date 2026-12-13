@@ -50,11 +50,9 @@ class OrderModel {
 
   final DateTime createdAt;
 
-  /// Empty when the order came from `place_order` (no join) or a list query
-  /// that did not select `order_items`.
   final List<OrderItemModel> items;
 
-  /// Status changes, oldest first. Only loaded by the details query.
+
   final List<OrderHistoryEntry> history;
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
@@ -95,18 +93,16 @@ class OrderModel {
     );
   }
 
-  /// Customers can cancel while the order is pending and nothing was paid
-  /// (a failed online payment counts as unpaid).
+
   bool get canCancel =>
       status == OrderStatus.pending &&
       (paymentStatus == PaymentStatus.unpaid || paymentStatus == PaymentStatus.failed);
 
-  /// Online order still waiting for its payment: "Pay now" is offered.
-  bool get canPay => paymentMethod.isOnline && canCancel;
+   bool get canPay => paymentMethod.isOnline && canCancel;
 
   int get itemsCount => items.fold(0, (sum, item) => sum + item.quantity);
 
-  /// "Building 12 · Floor 3 · Apt 5" (only the parts that exist).
+
   String get addressDetails {
     final parts = <String>[
       if (_hasText(addressBuilding)) 'Building ${addressBuilding!.trim()}',

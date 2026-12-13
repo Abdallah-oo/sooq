@@ -9,39 +9,31 @@ import 'package:sooq/core/utils/custom_button.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 import 'package:sooq/core/utils/di/get_it.dart';
 
-/// Asks for notification permission at a moment that makes sense: right after
-/// the customer placed an order, with a short explanation first.
 abstract final class NotificationPermissionSheet {
   static const String _dismissedKey = 'push_prompt_dismissed';
 
   static Future<void> showIfNeeded(BuildContext context) async {
-    try {
-      final push = getIt<PushNotificationService>();
-      final prefs = await SharedPreferences.getInstance();
+    final push = getIt<PushNotificationService>();
+    final prefs = await SharedPreferences.getInstance();
 
-      // Asked before and declined: do not nag.
-      if (prefs.getBool(_dismissedKey) ?? false) return;
+    if (prefs.getBool(_dismissedKey) ?? false) return;
 
-      // Already allowed (or blocked in the system settings): nothing to ask.
-      final status = await push.permissionStatus();
-      if (status != AuthorizationStatus.notDetermined || !context.mounted) return;
+    final status = await push.permissionStatus();
+    if (status != AuthorizationStatus.notDetermined || !context.mounted) return;
 
-      final accepted = await showModalBottomSheet<bool>(
-        context: context,
-        backgroundColor: AppColors.white,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        builder: (_) => const _PromptContent(),
-      );
+    final accepted = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: AppColors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => const _PromptContent(),
+    );
 
-      if (accepted == true) {
-        await push.requestPermission();
-      } else {
-        await prefs.setBool(_dismissedKey, true);
-      }
-    } catch (e) {
-      debugPrint('Notification prompt skipped: $e');
+    if (accepted == true) {
+      await push.requestPermission();
+    } else {
+      await prefs.setBool(_dismissedKey, true);
     }
   }
 }
@@ -74,8 +66,7 @@ class _PromptContent extends StatelessWidget {
             const CustomText(text: 'Stay updated', style: AppTextStyles.titleLarge),
             const Gap(8),
             const CustomText(
-              text:
-                  'Get a notification when your order is confirmed, on its way and delivered.',
+              text: 'Get a notification when your order is confirmed, on its way and delivered.',
               maxLines: 3,
               align: TextAlign.center,
               style: AppTextStyles.bodyMedium,

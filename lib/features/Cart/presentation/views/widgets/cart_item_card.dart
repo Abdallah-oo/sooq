@@ -33,7 +33,7 @@ class CartItemCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              // ── Product image ──
+              //Product image
               Container(
                 width: 72,
                 height: 72,
@@ -46,7 +46,7 @@ class CartItemCard extends StatelessWidget {
               ),
               const Gap(14),
 
-              // ── Info column ──
+              //Info column
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +59,7 @@ class CartItemCard extends StatelessWidget {
                     ),
                     const Gap(10),
 
-                    // ── Quantity controls + subtotal ──
+                    //Quantity controls + subtotal
                     Row(
                       children: [
                         _QuantityControl(item: item),
@@ -88,10 +88,8 @@ class CartItemCard extends StatelessWidget {
   }
 }
 
-//cart item card sup widgets -----------------------------------------------
 
-// ── Swipe-to-delete background ──
-class _DismissBackground extends StatelessWidget {
+ class _DismissBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -116,8 +114,7 @@ class _DismissBackground extends StatelessWidget {
   }
 }
 
-// ── Quantity stepper ──
-class _QuantityControl extends StatelessWidget {
+ class _QuantityControl extends StatelessWidget {
   const _QuantityControl({required this.item});
 
   final CartItem item;
@@ -133,15 +130,13 @@ class _QuantityControl extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Minus / delete
-          _StepButton(
+           _StepButton(
             icon: item.quantity > 1 ? Icons.remove_rounded : Icons.delete_outline_rounded,
             iconColor: item.quantity > 1 ? AppColors.primaryText : AppColors.error,
             onTap: () => context.read<CartCubit>().removeItem(item.product),
           ),
 
-          // Count
-          AnimatedSwitcher(
+           AnimatedSwitcher(
             duration: const Duration(milliseconds: 200),
             transitionBuilder: (child, animation) =>
                 ScaleTransition(scale: animation, child: child),
@@ -156,8 +151,7 @@ class _QuantityControl extends StatelessWidget {
             ),
           ),
 
-          // Plus
-          _StepButton(
+           _StepButton(
             icon: Icons.add_rounded,
             iconColor: AppColors.primary,
             onTap: () => context.read<CartCubit>().addItem(item.product),

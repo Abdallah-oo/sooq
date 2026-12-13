@@ -6,8 +6,7 @@ import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/core/theme/app_text_styles.dart';
 import 'package:sooq/features/Cart/presentation/cubits/cart_cubit.dart';
 
-/// Cart shortcut with a live item-count badge.
-class CartIconButton extends StatelessWidget {
+ class CartIconButton extends StatelessWidget {
   const CartIconButton({super.key});
 
   @override
@@ -44,8 +43,7 @@ class CartIconButton extends StatelessWidget {
                     Positioned(
                       top: -6,
                       right: -6,
-                      // The badge pops when the number changes.
-                      child: AnimatedSwitcher(
+                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 220),
                         transitionBuilder: (child, animation) =>
                             ScaleTransition(scale: animation, child: child),

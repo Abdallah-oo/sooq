@@ -6,10 +6,6 @@ class AppTextStyles {
 
   static const String fontFamily = 'Poppins';
 
-  // =========================
-  // DISPLAY (Hero only)
-  // =========================
-
   static const TextStyle displaySmall = TextStyle(
     fontSize: 22,
     fontWeight: FontWeight.w700,
@@ -17,10 +13,6 @@ class AppTextStyles {
     color: AppColors.primaryText,
     height: 1.2,
   );
-
-  // =========================
-  // HEADINGS
-  // =========================
 
   static const TextStyle titleLarge = TextStyle(
     fontSize: 18,
@@ -46,10 +38,6 @@ class AppTextStyles {
     height: 1.3,
   );
 
-  // =========================
-  // BODY
-  // =========================
-
   static const TextStyle bodyLarge = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w500,
@@ -74,10 +62,6 @@ class AppTextStyles {
     height: 1.3,
   );
 
-  // =========================
-  // LABELS / UI TEXT
-  // =========================
-
   static const TextStyle labelLarge = TextStyle(
     fontSize: 13,
     fontWeight: FontWeight.w600,
@@ -101,10 +85,6 @@ class AppTextStyles {
     color: AppColors.white,
     letterSpacing: 0.3,
   );
-
-  // =========================
-  // CAPTION
-  // =========================
 
   static const TextStyle caption = TextStyle(
     fontSize: 11,

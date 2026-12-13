@@ -1,7 +1,4 @@
-// category_products_state.dart
 part of 'fetch_category_products_cubit.dart';
-
-
 
 @immutable
 sealed class FetchCategoryProductsState {}

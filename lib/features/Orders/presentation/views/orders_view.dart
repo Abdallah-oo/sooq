@@ -66,7 +66,6 @@ class OrdersView extends StatelessWidget {
                   order: order,
                   onTap: () async {
                     await context.push(Routes.orderDetails, extra: order.id);
-                    // The order may have been cancelled / updated meanwhile.
                     if (context.mounted) {
                       context.read<OrdersCubit>().fetchOrders(silent: true);
                     }

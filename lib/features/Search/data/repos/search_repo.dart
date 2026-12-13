@@ -1,4 +1,3 @@
-
 import 'package:dartz/dartz.dart';
 import 'package:sooq/core/services/supabase/errors/supabase_error.dart';
 import 'package:sooq/core/services/supabase/errors/supabase_error_handler.dart';
@@ -13,7 +12,6 @@ class SearchRepository {
   static const int _maxRecent = 8;
   const SearchRepository(this._client);
 
-  // ── Search + Filter + Sort (كله على السيرفر) ──
   Future<Either<SupabaseError, List<ProductModel>>> search({
     required String query,
     required SearchFilter filter,
@@ -22,7 +20,6 @@ class SearchRepository {
     try {
       final term = _escapeLike(query.trim());
 
-      // inner join لما نفلتر بالكاتيجوري عشان نستبعد المنتجات التانية
       final join = filter.category != null ? 'categories!inner(name)' : 'categories(name)';
 
       var builder = _client.from('products').select('*, $join');
@@ -36,7 +33,7 @@ class SearchRepository {
       if (filter.minRating != null) builder = builder.gte('rating', filter.minRating!);
 
       final (column, ascending) = switch (filter.sortBy) {
-     SearchSortBy.priceLow => ('price', true),
+        SearchSortBy.priceLow => ('price', true),
         SearchSortBy.priceHigh => ('price', false),
         SearchSortBy.rating => ('rating', false),
         SearchSortBy.popularity => ('votes', false),
@@ -46,12 +43,11 @@ class SearchRepository {
       final from = page * pageSize;
       final response = await builder
           .order(column, ascending: ascending)
-          .order('id') // tie-breaker: من غيره الصفحات ممكن تكرر أو تفوّت منتجات
+          .order('id')
           .range(from, from + pageSize - 1);
 
       var products = (response as List).map((row) => ProductModel.fromJson(row)).toList();
 
-      // Relevance: اللي بيبدأ بالكلمة يطلع الأول (داخل الصفحة الحالية)
       if (filter.sortBy == SearchSortBy.relevance && term.isNotEmpty) {
         final q = query.trim().toLowerCase();
         products = [
@@ -66,7 +62,6 @@ class SearchRepository {
     }
   }
 
-  // ── Trending: أسماء بس (خفيف) ──
   Future<Either<SupabaseError, List<String>>> getTrending({int limit = 8}) async {
     try {
       final response = await _client
@@ -82,7 +77,6 @@ class SearchRepository {
     }
   }
 
-  // ── Recent searches (زي ما هي) ──
   Future<void> saveSearch(String query) async {
     if (query.trim().isEmpty) return;
     final current = await PrefHelper.loadRecentSearches() ?? [];
@@ -99,7 +93,6 @@ class SearchRepository {
     await PrefHelper.saveRecentSearches(current);
   }
 
-  // لو اليوزر كتب % أو _ متتعاملش كـ wildcard
   String _escapeLike(String s) =>
       s.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_');
 }

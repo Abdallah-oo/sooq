@@ -1,4 +1,3 @@
-// category_products_cubit.dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sooq/features/Home/data/models/product_model.dart';
@@ -35,7 +34,6 @@ class FetchCategoryProductsCubit extends Cubit<FetchCategoryProductsState> {
       emit(FetchCategoryProductsLoading());
     }
 
-    // 2. دايمًا كلم السيرفر كمان، وحدّث بالنسخة الطازة (حتى لو كان فيه كاش)
     _products.clear();
     await _fetchPage();
   }
@@ -81,8 +79,7 @@ class FetchCategoryProductsCubit extends Cubit<FetchCategoryProductsState> {
     );
   }
 
-  /// جلب الصفحة اللي بعد كده
-  Future<void> fetchNextPage() async {
+   Future<void> fetchNextPage() async {
     if (_isFetching || _hasReachedMax) return;
     if (isClosed) return;
     emit(FetchCategoryProductsLoadingMore(products: List.unmodifiable(_products)));

@@ -6,8 +6,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:sooq/features/Address/data/services/map_failure.dart';
 
 abstract interface class LocationService {
-  /// Checks service + permission (asks if needed) and returns the position.
-  Future<Either<MapFailure, LatLng>> getCurrentLocation();
+   Future<Either<MapFailure, LatLng>> getCurrentLocation();
 
   Future<void> openLocationSettings();
 

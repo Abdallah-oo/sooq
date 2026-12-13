@@ -10,14 +10,9 @@ class OrdersState {
 
   final bool isLoading;
   final List<OrderModel> orders;
-
-  /// Full-screen error when the list could not be loaded.
   final String? loadError;
-
-  /// Transient error shown as a snackbar; the list stays visible.
   final String? actionError;
 
-  /// Errors reset when not passed (same convention as `HomeState`).
   OrdersState copyWith({
     bool? isLoading,
     List<OrderModel>? orders,

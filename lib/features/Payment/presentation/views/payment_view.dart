@@ -10,13 +10,10 @@ import 'package:sooq/core/utils/custom_text.dart';
 import 'package:sooq/features/Payment/presentation/cubit/payment_cubit.dart';
 import 'package:sooq/features/Payment/presentation/views/widgets/paymob_web_view.dart';
 
-/// Online payment screen: creates the session, shows Paymob's page, then
-/// waits for the server to confirm the payment before reporting success.
-class PaymentView extends StatelessWidget {
+ class PaymentView extends StatelessWidget {
   const PaymentView({super.key});
 
-  /// Home first, so "back" from the order details never lands on a dead screen.
-  void _goToOrder(BuildContext context) {
+   void _goToOrder(BuildContext context) {
     final orderId = context.read<PaymentCubit>().state.order.id;
     context.go(Routes.root);
     context.push(Routes.orderDetails, extra: orderId);
@@ -25,8 +22,7 @@ class PaymentView extends StatelessWidget {
   Future<void> _onLeave(BuildContext context) async {
     final status = context.read<PaymentCubit>().state.status;
 
-    // Don't interrupt the confirmation step.
-    if (status == PaymentFlowStatus.verifying || status == PaymentFlowStatus.paid) return;
+     if (status == PaymentFlowStatus.verifying || status == PaymentFlowStatus.paid) return;
 
     if (status == PaymentFlowStatus.creating || status == PaymentFlowStatus.awaiting) {
       final leave = await showDialog<bool>(

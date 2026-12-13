@@ -10,16 +10,9 @@ import 'package:sooq/features/Orders/data/services/order_realtime_service.dart';
 part 'order_details_state.dart';
 
 class OrderDetailsCubit extends Cubit<OrderDetailsState> {
-  OrderDetailsCubit(
-    this._repo,
-    OrderRealtimeService realtime,
-    this._tracker,
-    this._orderId,
-  ) : super(const OrderDetailsState(isLoading: true)) {
-    // While this screen is open, a push about the same order is not shown on top of it.
+  OrderDetailsCubit(this._repo, OrderRealtimeService realtime, this._tracker, this._orderId)
+    : super(const OrderDetailsState(isLoading: true)) {
     _tracker.open(_orderId);
-
-    // Live tracking: reload when the store (or the payment webhook) changes THIS order.
     _realtimeSub = realtime.changes
         .where((change) => change.id == _orderId)
         .listen((_) => fetchOrder(silent: true));
@@ -30,8 +23,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsState> {
   final String _orderId;
   late final StreamSubscription<OrderChange> _realtimeSub;
 
-  /// Message for a change the customer did not cause (null when nothing notable changed).
-  String? _noticeFor(OrderModel? previous, OrderModel next) {
+   String? _noticeFor(OrderModel? previous, OrderModel next) {
     if (previous == null) return null;
 
     if (next.paymentMethod.isOnline &&
@@ -60,11 +52,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsState> {
             : state.copyWith(isLoading: false, loadError: e.message),
       ),
       (order) => emit(
-        state.copyWith(
-          isLoading: false,
-          order: order,
-          notice: _noticeFor(state.order, order),
-        ),
+        state.copyWith(isLoading: false, order: order, notice: _noticeFor(state.order, order)),
       ),
     );
   }
@@ -74,14 +62,10 @@ class OrderDetailsCubit extends Cubit<OrderDetailsState> {
     emit(state.copyWith(isCancelling: true));
 
     final result = await _repo.cancelOrder(_orderId);
-    await result.fold(
-      (e) async {
-        emit(state.copyWith(isCancelling: false, actionError: e.message));
-        // The status may have changed meanwhile (e.g. confirmed by the store).
-        await fetchOrder(silent: true);
-      },
-      (order) async => emit(state.copyWith(isCancelling: false, order: order)),
-    );
+    await result.fold((e) async {
+      emit(state.copyWith(isCancelling: false, actionError: e.message));
+       await fetchOrder(silent: true);
+    }, (order) async => emit(state.copyWith(isCancelling: false, order: order)));
   }
 
   @override

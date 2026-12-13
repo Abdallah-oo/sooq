@@ -80,8 +80,6 @@ class SearchResultsBody extends StatelessWidget {
   }
 }
 
-// __________________________search result body sub widgets.
-
 class _SearchResultTile extends StatelessWidget {
   const _SearchResultTile({required this.product});
 
@@ -102,7 +100,6 @@ class _SearchResultTile extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            // ── Product image ──
             Container(
               width: 72,
               height: 72,
@@ -115,7 +112,6 @@ class _SearchResultTile extends StatelessWidget {
             ),
             const Gap(12),
 
-            // ── Favorite button ──
             FavoriteButton(
               cubit: context.read<FavoritesCubit>(),
               product: product,
@@ -124,12 +120,10 @@ class _SearchResultTile extends StatelessWidget {
             ),
             const Gap(14),
 
-            // ── Info ──
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Name with highlight
                   _HighlightText(
                     text: product.name,
                     query: query,
@@ -137,7 +131,6 @@ class _SearchResultTile extends StatelessWidget {
                   ),
                   const Gap(4),
 
-                  // Category tag
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
@@ -151,7 +144,6 @@ class _SearchResultTile extends StatelessWidget {
                   ),
                   const Gap(6),
 
-                  // Rating + votes
                   Row(
                     children: [
                       const Icon(Icons.star_rounded, size: 13, color: Color(0xFFFFA726)),
@@ -168,7 +160,6 @@ class _SearchResultTile extends StatelessWidget {
               ),
             ),
 
-            // ── Price + Cart control ──
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -260,8 +251,6 @@ class _QtyControl extends StatelessWidget {
     );
   }
 }
-
-//..........................................
 
 class _HighlightText extends StatelessWidget {
   const _HighlightText({required this.text, required this.query, this.baseStyle});

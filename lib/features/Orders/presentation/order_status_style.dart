@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/features/Orders/data/models/order_enums.dart';
 
-/// Colors, icons and customer-facing copy for each order status.
-/// Kept out of the enum so the data layer stays free of UI concerns.
 extension OrderStatusStyle on OrderStatus {
   Color get color => switch (this) {
     OrderStatus.pending => Colors.orange,
@@ -41,7 +39,6 @@ extension OrderStatusStyle on OrderStatus {
     OrderStatus.cancelled => 'This order was cancelled',
   };
 
-  /// Position on the normal path (0 = received ... 4 = delivered); -1 when cancelled.
   int get stepIndex => switch (this) {
     OrderStatus.pending => 0,
     OrderStatus.confirmed => 1,

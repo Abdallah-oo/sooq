@@ -1,7 +1,6 @@
 import 'package:latlong2/latlong.dart';
 
 class AddressModel {
-  /// Empty for a draft that has not been saved yet.
   final String id;
   final String label;
   final String fullAddress;
@@ -44,7 +43,6 @@ class AddressModel {
     );
   }
 
-  /// Payload for insert / update. `user_id` is filled by the DB (auth.uid()).
   Map<String, dynamic> toJson() => {
     'label': label,
     'full_address': fullAddress.trim(),
@@ -60,7 +58,6 @@ class AddressModel {
 
   LatLng get location => LatLng(latitude, longitude);
 
-  /// "Building 12 · Floor 3 · Apt 5" (only the parts that exist).
   String get details {
     final parts = <String>[
       if (_hasText(building)) 'Building ${building!.trim()}',

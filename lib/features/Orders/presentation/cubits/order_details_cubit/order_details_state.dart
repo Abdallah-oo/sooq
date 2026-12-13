@@ -14,17 +14,13 @@ class OrderDetailsState {
   final bool isCancelling;
   final OrderModel? order;
 
-  /// Full-screen error (order could not be loaded).
-  final String? loadError;
+   final String? loadError;
 
-  /// Transient error shown as a snackbar.
-  final String? actionError;
+   final String? actionError;
 
-  /// Live status change shown as a snackbar ("Your order is now preparing").
-  final String? notice;
+   final String? notice;
 
-  /// Errors reset when not passed (same convention as `HomeState`).
-  OrderDetailsState copyWith({
+   OrderDetailsState copyWith({
     bool? isLoading,
     bool? isCancelling,
     OrderModel? order,

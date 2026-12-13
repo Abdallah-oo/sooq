@@ -1,7 +1,6 @@
 import 'package:sooq/features/Orders/data/models/order_enums.dart';
 
-/// One step of an order's life (a row of `order_status_history`).
-class OrderHistoryEntry {
+ class OrderHistoryEntry {
   const OrderHistoryEntry({required this.toStatus, required this.createdAt});
 
   final OrderStatus toStatus;

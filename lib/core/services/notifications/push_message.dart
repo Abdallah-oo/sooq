@@ -1,6 +1,4 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
-
-/// A push notification reduced to what the app needs (keeps FCM types out of the UI).
 class PushMessage {
   const PushMessage({
     required this.title,
@@ -13,7 +11,7 @@ class PushMessage {
   final String title;
   final String body;
 
-  /// Set for order notifications (see `notify-order-status`).
+  /// Set for order notifications .
   final String? orderId;
   final String? status;
   final String? paymentStatus;

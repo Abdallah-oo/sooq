@@ -59,7 +59,7 @@ class SearchFilter {
 // Screen states
 enum SearchStatus { idle, loading, results, empty, error }
 
-// ── Main state ──
+//Main state
 class SearchState {
   final SearchStatus status;
   final String query;

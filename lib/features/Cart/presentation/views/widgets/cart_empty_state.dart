@@ -45,7 +45,7 @@ class _CartEmptyStateState extends State<CartEmptyState>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // ── Animated basket illustration ──
+          //Animated basket illustration
           AnimatedBuilder(
             animation: _bounce,
             builder: (_, child) => Transform.translate(

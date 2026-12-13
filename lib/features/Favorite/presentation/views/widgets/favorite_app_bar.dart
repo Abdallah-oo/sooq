@@ -18,11 +18,9 @@ class FavoritesAppBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: Row(
         children: [
-          // ── Back button ──
-          const Gap(12),
+           const Gap(12),
 
-          // ── Title + count ──
-          Column(
+           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -53,8 +51,7 @@ class FavoritesAppBar extends StatelessWidget {
 
           const Spacer(),
 
-          // ── Sort button ──
-          IconButton(
+           IconButton(
             onPressed: () => _SortSheet.show(context, sort),
             icon: Stack(
               clipBehavior: Clip.none,
@@ -83,8 +80,7 @@ class FavoritesAppBar extends StatelessWidget {
             ),
           ),
 
-          // ── Clear all ──
-          if (count > 0)
+           if (count > 0)
             IconButton(
               onPressed: () => _confirmClearAll(context),
               icon: const Icon(
@@ -140,8 +136,7 @@ class FavoritesAppBar extends StatelessWidget {
   }
 }
 
-// ── Sort bottom sheet — lightweight, no separate file needed ──
-class _SortSheet extends StatelessWidget {
+ class _SortSheet extends StatelessWidget {
   const _SortSheet({required this.current});
   final FavoritesSort current;
 
@@ -211,7 +206,7 @@ class _SortSheet extends StatelessWidget {
                           color: AppColors.primary,
                         )
                       : AppTextStyles.labelLarge,) ,
-               
+
                 onTap: () {
                   context.read<FavoritesCubit>().changeSort(sort);
                   Navigator.pop(context);

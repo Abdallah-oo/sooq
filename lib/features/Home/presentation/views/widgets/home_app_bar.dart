@@ -3,8 +3,7 @@ import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/features/Home/presentation/views/widgets/cart_icon_button.dart';
 import 'package:sooq/features/Home/presentation/views/widgets/delivery_address_button.dart';
 
-/// Home app bar: where the order will be delivered (tap to change) + the cart.
-class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
+ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({super.key});
 
   static const  _barHight= 120.0;

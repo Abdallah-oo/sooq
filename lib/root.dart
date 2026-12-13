@@ -33,7 +33,6 @@ class _RootState extends State<Root> {
   @override
   void initState() {
     super.initState();
-    // Root only exists for signed-in customers: make sure this phone can receive order updates.
     getIt<PushNotificationService>().registerDevice();
   }
 

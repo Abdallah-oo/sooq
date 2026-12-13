@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:sooq/core/theme/app_colors.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-/// Shows the Paymob hosted checkout. Card / wallet details are entered on
-/// Paymob's page, so they never pass through the app or our servers.
 class PaymobWebView extends StatefulWidget {
   const PaymobWebView({
     super.key,
@@ -13,8 +11,6 @@ class PaymobWebView extends StatefulWidget {
   });
 
   final String checkoutUrl;
-
-  /// Navigating to a URL starting with this means "the customer finished".
   final String returnUrl;
   final VoidCallback onReturn;
 
@@ -41,7 +37,6 @@ class _PaymobWebViewState extends State<PaymobWebView> {
               widget.onReturn();
               return NavigationDecision.prevent;
             }
-            // Only web pages: no custom schemes / intents.
             final scheme = Uri.tryParse(request.url)?.scheme;
             if (scheme != 'https' && scheme != 'http') return NavigationDecision.prevent;
             return NavigationDecision.navigate;

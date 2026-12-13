@@ -26,7 +26,6 @@ class _OrderSuccessViewState extends State<OrderSuccessView> {
   @override
   void initState() {
     super.initState();
-    // The best moment to ask: the customer just placed an order and wants to know what happens next.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) NotificationPermissionSheet.showIfNeeded(context);
     });
@@ -35,7 +34,6 @@ class _OrderSuccessViewState extends State<OrderSuccessView> {
   void _continueShopping(BuildContext context) => context.go(Routes.root);
 
   void _viewOrder(BuildContext context) {
-    // Reset to Home first so "back" from the details screen lands on Home, not on the cart.
     context.go(Routes.root);
     context.push(Routes.orderDetails, extra: order.id);
   }

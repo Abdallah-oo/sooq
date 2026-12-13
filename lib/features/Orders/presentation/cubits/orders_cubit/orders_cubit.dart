@@ -10,24 +10,21 @@ part 'orders_state.dart';
 class OrdersCubit extends Cubit<OrdersState> {
   OrdersCubit(this._repo, OrderRealtimeService realtime)
     : super(const OrdersState(isLoading: true)) {
-    // The store confirmed / delivered / cancelled one of my orders: refresh the list.
-    _realtimeSub = realtime.changes.listen((_) => _scheduleRefresh());
+     _realtimeSub = realtime.changes.listen((_) => _scheduleRefresh());
   }
 
   final OrderRepo _repo;
   late final StreamSubscription<OrderChange> _realtimeSub;
   Timer? _refreshDebounce;
 
-  /// Several updates can arrive together: reload once.
-  void _scheduleRefresh() {
+   void _scheduleRefresh() {
     _refreshDebounce?.cancel();
     _refreshDebounce = Timer(const Duration(milliseconds: 300), () {
       if (!isClosed) fetchOrders(silent: true);
     });
   }
 
-  /// [silent] keeps the current list visible (pull-to-refresh / coming back
-  /// from the details screen) and reports failures as a transient `actionError`.
+ 
   Future<void> fetchOrders({bool silent = false}) async {
     if (!silent) emit(state.copyWith(isLoading: true));
 

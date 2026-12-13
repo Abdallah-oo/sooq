@@ -34,7 +34,6 @@ class HomeViewBody extends StatelessWidget {
                     children: [
                       const Gap(12),
 
-                      // ── Banner Carousel ──
                       Builder(
                         builder: (context) {
                           return const HomeBanner();
@@ -43,7 +42,6 @@ class HomeViewBody extends StatelessWidget {
 
                       const Gap(20),
 
-                      // ── Categories + Products ──
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -59,7 +57,7 @@ class HomeViewBody extends StatelessWidget {
                                 return const Gap(190);
                               }
                             },
-                          ), // space for cart bar
+                          ),
                         ],
                       ),
                     ],
@@ -92,8 +90,7 @@ class _HomeViewBodyLoading extends StatelessWidget {
               children: [
                 const Gap(12),
 
-                // ── Banner Carousel ──
-                Builder(
+                 Builder(
                   builder: (context) {
                     return CarouselSlider.builder(
                       itemCount: 3,
@@ -113,8 +110,7 @@ class _HomeViewBodyLoading extends StatelessWidget {
 
                 const Gap(28),
 
-                // ── Categories + Products ──
-                Column(
+                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(

@@ -10,7 +10,6 @@ import 'package:sooq/features/Orders/presentation/order_status_style.dart';
 import 'package:sooq/features/Orders/presentation/views/widgets/order_progress_bar.dart';
 import 'package:sooq/features/Orders/presentation/views/widgets/order_status_chip.dart';
 
-/// Top card of the order screen: what is happening with the order right now.
 class OrderStatusHero extends StatelessWidget {
   const OrderStatusHero({super.key, required this.order});
 
@@ -18,9 +17,7 @@ class OrderStatusHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // An online order that is not paid yet is waiting on the customer, not the store.
     final awaitingPayment = order.canPay;
-
     final color = awaitingPayment ? Colors.orange : order.status.color;
     final icon = awaitingPayment ? Icons.hourglass_top_rounded : order.status.icon;
     final title = awaitingPayment ? 'Waiting for payment' : order.status.heroTitle;
@@ -31,10 +28,7 @@ class OrderStatusHero extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -51,7 +45,6 @@ class OrderStatusHero extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 14),
             child: Divider(color: AppColors.border, thickness: 1, height: 1),
           ),
-          // Fades when the status changes live.
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 350),
             child: Row(

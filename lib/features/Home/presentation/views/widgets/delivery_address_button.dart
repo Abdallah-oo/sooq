@@ -10,9 +10,7 @@ import 'package:sooq/features/Address/presentation/cubits/addresses_cubit/addres
 import 'package:sooq/features/Address/presentation/route_args/address_route_args.dart';
 import 'package:sooq/features/Home/presentation/views/widgets/address_switcher_sheet.dart';
 
-/// "Deliver to  Home · 12 El Tahrir St" with a pin: the left side of the Home app bar.
-/// Tap = switch address (or add the first one).
-class DeliveryAddressButton extends StatelessWidget {
+ class DeliveryAddressButton extends StatelessWidget {
   const DeliveryAddressButton({super.key});
 
   Future<void> _onTap(BuildContext context, AddressesState state) async {
@@ -25,8 +23,7 @@ class DeliveryAddressButton extends StatelessWidget {
     if (state.isLoading) return;
 
     if (state.addresses.isEmpty) {
-      // First address: straight to the map.
-      final saved = await context.push<bool>(
+       final saved = await context.push<bool>(
         Routes.addressPicker,
         extra: const AddressPickerArgs(),
       );
@@ -127,8 +124,7 @@ class _MainLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      // Replaced by a skeleton while loading.
-      return const Text('Loading your address', style: AppTextStyles.titleSmall);
+       return const Text('Loading your address', style: AppTextStyles.titleSmall);
     }
     if (hasFailed) {
       return Text(

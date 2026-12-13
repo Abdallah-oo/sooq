@@ -59,10 +59,7 @@ class PickImageWidget extends StatelessWidget {
   }
 }
 
-// ──────────────────────────────────────────────
-// Private Sub-Widgets
-// ──────────────────────────────────────────────
-
+ 
 class _AvatarContainer extends StatelessWidget {
   const _AvatarContainer({required this.radius, required this.child});
 

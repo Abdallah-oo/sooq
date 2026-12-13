@@ -6,8 +6,6 @@ import 'package:sooq/features/Orders/data/models/order_enums.dart';
 import 'package:sooq/features/Orders/data/models/order_model.dart';
 import 'package:sooq/features/Orders/presentation/order_status_style.dart';
 
-/// Timeline of the order built from its status history.
-/// Steps not reached yet are greyed out; a cancelled order ends in a red step.
 class OrderTrackingCard extends StatelessWidget {
   const OrderTrackingCard({super.key, required this.order});
 
@@ -21,7 +19,6 @@ class OrderTrackingCard extends StatelessWidget {
     (OrderStatus.delivered, 'Delivered'),
   ];
 
-  /// Status -> when it was reached (null time = reached, time unknown).
   Map<OrderStatus, DateTime?> get _reached {
     final map = <OrderStatus, DateTime?>{};
 
@@ -30,7 +27,6 @@ class OrderTrackingCard extends StatelessWidget {
     }
 
     if (order.history.isEmpty) {
-      // Old order without history rows: infer the steps from the current status.
       map[OrderStatus.pending] = order.createdAt;
       for (final (status, _) in _steps) {
         if (status.stepIndex > 0 && status.stepIndex <= order.status.stepIndex) {
@@ -51,7 +47,7 @@ class OrderTrackingCard extends StatelessWidget {
 
     final tiles = <_TileData>[
       for (final (status, label) in _steps)
-        // A cancelled order shows only the steps it really went through.
+      
         if (!isCancelled || reached.containsKey(status))
           _TileData(
             label: label,

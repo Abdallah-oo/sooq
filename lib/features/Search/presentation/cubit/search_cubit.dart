@@ -14,7 +14,7 @@ class SearchCubit extends Cubit<SearchState> {
   final TextEditingController fieldController = TextEditingController();
 
   Timer? _debounce;
-  int _requestId = 0; // أي رد id بتاعه قديم بيتجاهل
+  int _requestId = 0;
   int _page = 0;
 
   Future<void> init() async {
@@ -27,10 +27,9 @@ class SearchCubit extends Cubit<SearchState> {
     trending.fold((_) {}, (names) => emit(state.copyWith(trending: names)));
   }
 
-  // ── Called on every keystroke ──
-  void onQueryChanged(String query) {
+   void onQueryChanged(String query) {
     _debounce?.cancel();
-    _requestId++; // يلغي أي request شغال
+    _requestId++;
 
     if (query.trim().isEmpty) {
       emit(
@@ -54,7 +53,7 @@ class SearchCubit extends Cubit<SearchState> {
   Future<void> _runSearch(String query, SearchFilter filter) async {
     final id = ++_requestId;
     final result = await _repository.search(query: query, filter: filter);
-    if (isClosed || id != _requestId) return; // رد قديم
+    if (isClosed || id != _requestId) return;
 
     result.fold(
       (error) => emit(state.copyWith(status: SearchStatus.error, errorMessage: error.message)),
@@ -74,8 +73,7 @@ class SearchCubit extends Cubit<SearchState> {
     );
   }
 
-  // ── Infinite scroll ──
-  Future<void> loadMore() async {
+   Future<void> loadMore() async {
     if (!state.hasMore || state.isLoadingMore || state.status != SearchStatus.results) return;
 
     final id = _requestId;

@@ -3,16 +3,11 @@ import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/features/Orders/data/models/order_enums.dart';
 import 'package:sooq/features/Orders/presentation/order_status_style.dart';
 
-/// Five segments (received -> delivered) filled up to the current status.
-/// Cancelled orders show nothing.
 class OrderProgressBar extends StatelessWidget {
   const OrderProgressBar({super.key, required this.status, this.compact = false});
 
   final OrderStatus status;
-
-  /// Thinner bar for list cards.
   final bool compact;
-
   static const int _segments = 5;
 
   @override
