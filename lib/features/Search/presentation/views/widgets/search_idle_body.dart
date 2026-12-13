@@ -18,8 +18,7 @@ class SearchIdleBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ── Recent Searches ──
-          BlocBuilder<SearchCubit, SearchState>(
+           BlocBuilder<SearchCubit, SearchState>(
             buildWhen: (p, c) => p.recentSearches != c.recentSearches,
             builder: (context, state) {
               if (state.recentSearches.isEmpty) return const SizedBox.shrink();
@@ -61,8 +60,7 @@ class SearchIdleBody extends StatelessWidget {
             },
           ),
 
-          // ── Trending ──
-          BlocBuilder<SearchCubit, SearchState>(
+           BlocBuilder<SearchCubit, SearchState>(
             buildWhen: (p, c) => p.trending != c.trending,
             builder: (context, state) {
               if (state.trending.isEmpty) return const SizedBox.shrink();

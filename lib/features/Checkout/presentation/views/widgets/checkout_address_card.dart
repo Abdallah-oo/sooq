@@ -5,8 +5,7 @@ import 'package:sooq/core/theme/app_text_styles.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 import 'package:sooq/features/Address/data/models/address_model.dart';
 
-/// Selected delivery address (tap to change) or a prompt to add one.
-class CheckoutAddressCard extends StatelessWidget {
+ class CheckoutAddressCard extends StatelessWidget {
   const CheckoutAddressCard({super.key, required this.address, required this.onTap});
 
   final AddressModel? address;

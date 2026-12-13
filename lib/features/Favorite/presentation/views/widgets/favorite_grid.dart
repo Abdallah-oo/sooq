@@ -47,8 +47,7 @@ class FavoritesGrid extends StatelessWidget {
   }
 }
 
-// ── Staggered entrance animation per grid item ──
-class _StaggeredEntrance extends StatefulWidget {
+ class _StaggeredEntrance extends StatefulWidget {
   const _StaggeredEntrance({required this.index, required this.child});
   final int index;
   final Widget child;
@@ -77,8 +76,7 @@ class _StaggeredEntranceState extends State<_StaggeredEntrance>
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
 
-    // Stagger: first 8 items animate in sequence, rest appear immediately
-    final delay = widget.index < 8
+     final delay = widget.index < 8
         ? Duration(milliseconds: widget.index * 60)
         : Duration.zero;
     Future.delayed(delay, () {
@@ -101,8 +99,7 @@ class _StaggeredEntranceState extends State<_StaggeredEntrance>
   }
 }
 
-// ── Favorite card ──
-class _FavoritesCard extends StatelessWidget {
+ class _FavoritesCard extends StatelessWidget {
   const _FavoritesCard({required this.product});
 
   final ProductModel product;
@@ -123,13 +120,11 @@ class _FavoritesCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ── Image area ──
-            Expanded(
+             Expanded(
               flex: 5,
               child: Stack(
                 children: [
-                  // Product image with Hero
-                  ClipRRect(
+                   ClipRRect(
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(20),
                     ),
@@ -141,8 +136,7 @@ class _FavoritesCard extends StatelessWidget {
                     ),
                   ),
 
-                  // ── Favorite button — top right ──
-                  Positioned(
+                   Positioned(
                     top: 8,
                     right: 8,
                     child: FavoriteButton(
@@ -153,8 +147,7 @@ class _FavoritesCard extends StatelessWidget {
                     ),
                   ),
 
-                  // ── Category tag — top left ──
-                  Positioned(
+                   Positioned(
                     top: 8,
                     left: 8,
                     child: Container(
@@ -178,24 +171,21 @@ class _FavoritesCard extends StatelessWidget {
               ),
             ),
 
-            // ── Info area ──
-            Expanded(
+             Expanded(
               flex: 4,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Name
-                    CustomText(
+                     CustomText(
                       text: product.name,
                       style: AppTextStyles.labelLarge,
                     ),
 
                     const Gap(4),
 
-                    // Rating row
-                    Row(
+                     Row(
                       children: [
                         const Icon(
                           Icons.star_rounded,
@@ -217,8 +207,7 @@ class _FavoritesCard extends StatelessWidget {
 
                     const Spacer(),
 
-                    // Price + Add to cart
-                    Row(
+                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         CustomText(
@@ -241,8 +230,7 @@ class _FavoritesCard extends StatelessWidget {
   }
 }
 
-// ── Swipe-up background ──
-class _DismissUpBackground extends StatelessWidget {
+ class _DismissUpBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -270,8 +258,7 @@ class _DismissUpBackground extends StatelessWidget {
   }
 }
 
-// ── Add to cart button on the card ──
-class _CartButton extends StatelessWidget {
+ class _CartButton extends StatelessWidget {
   const _CartButton({required this.product});
   final ProductModel product;
 
@@ -300,8 +287,7 @@ class _CartButton extends StatelessWidget {
             ),
           );
         }
-        // Show quantity badge when already in cart
-        return Container(
+         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
             color: AppColors.primaryLight,

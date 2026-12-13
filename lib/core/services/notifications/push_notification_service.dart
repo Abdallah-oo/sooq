@@ -28,7 +28,6 @@ class PushNotificationService {
     _ => 'other',
   };
 
-  /// Taps on a notification: app in the background, or opened from a terminated state.
   Future<void> initTapHandling(OpenOrderCallback onOpenOrder) async {
     if (!_enabled || _tapHandlingStarted) return;
     _tapHandlingStarted = true;
@@ -42,41 +41,25 @@ class PushNotificationService {
 
     _tapSub = FirebaseMessaging.onMessageOpenedApp.listen(open);
 
-    try {
-      final initial = await _messaging.getInitialMessage();
-      if (initial != null) {
-        WidgetsBinding.instance.addPostFrameCallback((_) => open(initial));
-      }
-    } catch (e) {
-      debugPrint('Push: could not read the initial message: $e');
+    final initial = await _messaging.getInitialMessage();
+    if (initial != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => open(initial));
     }
   }
 
-  /// Saves this phone's token for the signed-in customer. Safe to call often.
   Future<void> registerDevice() async {
     if (!_enabled || _client.auth.currentUser == null) return;
 
-    try {
-      _tokenRefreshSub ??= _messaging.onTokenRefresh.listen((token) {
-        if (_client.auth.currentUser != null) _saveToken(token);
-      });
+    _tokenRefreshSub ??= _messaging.onTokenRefresh.listen((token) {
+      if (_client.auth.currentUser != null) _saveToken(token);
+    });
 
-      final token = await _messaging.getToken();
-      if (token != null) await _saveToken(token);
-    } catch (e) {
-      debugPrint('Push: registration failed: $e');
-    }
+    final token = await _messaging.getToken();
+    if (token != null) await _saveToken(token);
   }
 
   Future<void> _saveToken(String token) async {
-    try {
-      await _client.rpc(
-        'register_device_token',
-        params: {'p_token': token, 'p_platform': _platform},
-      );
-    } catch (e) {
-      debugPrint('Push: could not save the token: $e');
-    }
+    await _client.rpc('register_device_token', params: {'p_token': token, 'p_platform': _platform});
   }
 
   Future<AuthorizationStatus> permissionStatus() async {
@@ -84,7 +67,6 @@ class PushNotificationService {
     return (await _messaging.getNotificationSettings()).authorizationStatus;
   }
 
-  /// Shows the system permission dialog. Registers the device when allowed.
   Future<bool> requestPermission() async {
     if (!_enabled) return false;
 
@@ -96,29 +78,20 @@ class PushNotificationService {
       if (granted) await registerDevice();
       return granted;
     } catch (e) {
-      debugPrint('Push: permission request failed: $e');
       return false;
     }
   }
 
-  /// Sign out: this phone must stop receiving the previous customer's updates.
-  /// Must run while the user is still signed in (the RPC checks the session).
   Future<void> unregisterDevice() async {
     if (!_enabled) return;
 
-    try {
-      final token = await _messaging.getToken();
-      if (token != null && _client.auth.currentUser != null) {
-        await _client
-            .rpc('unregister_device_token', params: {'p_token': token})
-            .timeout(const Duration(seconds: 5));
-      }
-      // A fresh token is issued for the next customer who signs in on this phone.
-      await _messaging.deleteToken();
-    } catch (e) {
-      // Never block signing out because of notifications.
-      debugPrint('Push: unregister failed: $e');
+    final token = await _messaging.getToken();
+    if (token != null && _client.auth.currentUser != null) {
+      await _client
+          .rpc('unregister_device_token', params: {'p_token': token})
+          .timeout(const Duration(seconds: 5));
     }
+    await _messaging.deleteToken();
 
     await _tokenRefreshSub?.cancel();
     _tokenRefreshSub = null;

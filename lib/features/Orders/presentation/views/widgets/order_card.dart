@@ -46,7 +46,6 @@ class OrderCard extends StatelessWidget {
                 text: AppDate.dateTime(order.createdAt),
                 style: AppTextStyles.bodySmall,
               ),
-              // Live progress for orders that are still on their way.
               if (order.status != OrderStatus.delivered && order.status != OrderStatus.cancelled) ...[
                 const Gap(10),
                 OrderProgressBar(status: order.status, compact: true),

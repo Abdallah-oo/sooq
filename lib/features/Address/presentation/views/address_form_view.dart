@@ -13,8 +13,7 @@ import 'package:sooq/features/Address/presentation/cubits/address_form_cubit/add
 import 'package:sooq/features/Address/presentation/route_args/address_route_args.dart';
 import 'package:sooq/features/Auth/presentation/views/widgets/custom_text_field.dart';
 
-/// Last step: address text (editable), label, building details, phone.
-/// Pops `true` once the address is saved.
+
 class AddressFormView extends StatefulWidget {
   const AddressFormView({super.key, required this.args});
 
@@ -41,8 +40,7 @@ class _AddressFormViewState extends State<AddressFormView> {
 
   AddressModel? get _editing => widget.args.editing;
 
-  /// The only default address can't be un-defaulted (another one must be chosen).
-  bool get _isDefaultLocked => _editing?.isDefault == true;
+   bool get _isDefaultLocked => _editing?.isDefault == true;
 
   @override
   void initState() {
@@ -62,8 +60,7 @@ class _AddressFormViewState extends State<AddressFormView> {
     _isDefault = _isDefaultLocked;
   }
 
-  /// Editing + pin not moved -> keep the saved text; otherwise use the new geocode.
-  String _initialAddress() {
+   String _initialAddress() {
     final editing = _editing;
     final resolved = widget.args.resolvedAddress;
     if (editing == null) return resolved;

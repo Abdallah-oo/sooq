@@ -70,11 +70,9 @@ class _FavoriteButtonState extends State<FavoriteButton>
   Future<void> _onTap(bool isFav) async {
     HapticFeedback.mediumImpact();
     if (isFav) {
-      // Unfavorite: reverse the animation
-      await _ctrl.reverse();
+       await _ctrl.reverse();
     } else {
-      // Favorite: play the spring animation
-      _ctrl.forward(from: 0);
+       _ctrl.forward(from: 0);
     }
     widget.cubit.toggleFavorite(widget.product);
   }
@@ -88,8 +86,7 @@ class _FavoriteButtonState extends State<FavoriteButton>
       builder: (context, state) {
         final isFav = state.isFavorite(widget.product);
 
-        // Sync animation controller to current state without animating
-        if (isFav && _ctrl.value == 0) {
+         if (isFav && _ctrl.value == 0) {
           _ctrl.value = 1.0;
         } else if (!isFav && _ctrl.value == 1) {
           _ctrl.value = 0.0;

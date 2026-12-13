@@ -14,8 +14,6 @@ import 'package:sooq/features/Address/data/services/map_failure.dart';
 import 'package:sooq/features/Address/presentation/cubits/address_picker_cubit/address_picker_cubit.dart';
 import 'package:sooq/features/Address/presentation/route_args/address_route_args.dart';
 
-/// Uber-style picker: the pin stays in the center, the user moves the map.
-/// Pops `true` when the address was saved by the details form.
 class AddressPickerView extends StatefulWidget {
   const AddressPickerView({super.key, required this.args});
 

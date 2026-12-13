@@ -13,7 +13,6 @@ import 'package:sooq/features/Address/data/models/address_model.dart';
 import 'package:sooq/features/Address/presentation/cubits/addresses_cubit/addresses_cubit.dart';
 import 'package:sooq/features/Address/presentation/route_args/address_route_args.dart';
 
-/// Bottom sheet to pick where the order goes, without leaving Home.
 abstract final class AddressSwitcherSheet {
   static Future<void> show(BuildContext context) {
     final router = GoRouter.of(context);
@@ -41,7 +40,6 @@ abstract final class AddressSwitcherSheet {
           onManage: () async {
             Navigator.of(sheetContext).pop();
             await router.push(Routes.addresses);
-            // Addresses may have been edited, deleted or re-defaulted meanwhile.
             cubit.fetchAddresses(silent: true);
           },
         ),
@@ -137,7 +135,7 @@ class _SheetContent extends StatelessWidget {
     if (!context.mounted) return;
 
     if (state.actionError != null) {
-      CustomSnackBar.error(context, state.actionError??'');
+      CustomSnackBar.error(context, state.actionError ?? '');
     } else {
       Navigator.of(context).pop();
     }

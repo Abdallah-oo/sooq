@@ -44,7 +44,6 @@ class CategorySection extends StatelessWidget {
     );
   }
 }
-//category section sub widgets ------------------------------------------------
 
 class _CategoryItem extends StatelessWidget {
   const _CategoryItem({required this.category, required this.isSelected, required this.onTap});

@@ -99,8 +99,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
           ),
           child: Column(
             children: [
-              // ── Handle ──
-              const Gap(12),
+               const Gap(12),
               Center(
                 child: Container(
                   width: 40,
@@ -113,8 +112,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
               ),
               const Gap(16),
 
-              // ── Header ──
-              Padding(
+               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -132,14 +130,12 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
               ),
               const Divider(color: AppColors.border),
 
-              // ── Scrollable content ──
-              Expanded(
+               Expanded(
                 child: ListView(
                   controller: scrollController,
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
                   children: [
-                    // ── Sort by ──
-                    const _SectionHeader(title: 'Sort by'),
+                     const _SectionHeader(title: 'Sort by'),
                     const Gap(12),
                     ValueListenableBuilder<SearchSortBy>(
                       valueListenable: _sortBy,
@@ -173,8 +169,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                     ),
                     const Gap(28),
 
-                    // ── Category ──
-                    const _SectionHeader(title: 'Category'),
+                     const _SectionHeader(title: 'Category'),
                     const Gap(12),
                     ValueListenableBuilder<String?>(
                       valueListenable: _category,
@@ -199,8 +194,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                     ),
                     const Gap(28),
 
-                    // ── Price range ──
-                    const _SectionHeader(title: 'Price range'),
+                     const _SectionHeader(title: 'Price range'),
                     const Gap(12),
                     Row(
                       children: [
@@ -218,8 +212,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                     ),
                     const Gap(28),
 
-                    // ── Min rating ──
-                    const _SectionHeader(title: 'Minimum rating'),
+                     const _SectionHeader(title: 'Minimum rating'),
                     const Gap(12),
                     ValueListenableBuilder<double?>(
                       valueListenable: _minRating,
@@ -276,8 +269,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                 ),
               ),
 
-              // ── Apply button ──
-              Padding(
+               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
                 child: CustomButton(
                   radius: 16,

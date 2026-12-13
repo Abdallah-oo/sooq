@@ -44,7 +44,6 @@ class ProductModel {
       rating: (json['rating'] as num).toDouble(),
       votes: json['votes'] as int,
       categoryId: json['category_id'] as String,
-      // جاي من الـ join (categories.name) أو من الكاش المحلي (category_name)
       categoryName:
           (json['categories'] is Map ? (json['categories'] as Map)['name'] : json['category_name'])
               as String? ??
@@ -52,7 +51,7 @@ class ProductModel {
       unit: json['unit'] as String? ?? 'piece',
     );
   }
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
     'image_url': imageUrl,

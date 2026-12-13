@@ -11,8 +11,7 @@ class SooqApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Cart & Favorites live above the router so every route (cart, checkout,
-    // category products, ...) can read them without passing cubits around.
+
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => CartCubit()),

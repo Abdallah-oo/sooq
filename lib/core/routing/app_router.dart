@@ -55,14 +55,12 @@ abstract class AppRouter {
   }
 
   static final router = GoRouter(
-    // Returning users with a live Supabase session skip onboarding/login.
     redirect: (context, state) {
       final hasSession = Supabase.instance.client.auth.currentSession != null;
       if (state.matchedLocation == '/' && hasSession) return Routes.root;
       return null;
     },
     routes: [
-      //initial (login)
       GoRoute(path: '/', builder: (context, state) => const OnboardingView()),
 
       //login

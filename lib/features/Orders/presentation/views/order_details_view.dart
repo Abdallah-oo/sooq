@@ -37,31 +37,31 @@ class OrderDetailsView extends StatelessWidget {
         // Realtime can drop while the app is in the background: reload when the user returns.
         onResume: () => context.read<OrderDetailsCubit>().fetchOrder(silent: true),
         child: BlocConsumer<OrderDetailsCubit, OrderDetailsState>(
-        listenWhen: (prev, curr) =>
-            (curr.actionError != null && prev.actionError != curr.actionError) ||
-            (curr.notice != null && prev.notice != curr.notice),
-        listener: (context, state) {
-          if (state.actionError != null) CustomSnackBar.error(context, state.actionError!);
-          if (state.notice != null) CustomSnackBar.info(context, state.notice!);
-        },
-        builder: (context, state) {
-          final order = state.order;
+          listenWhen: (prev, curr) =>
+              (curr.actionError != null && prev.actionError != curr.actionError) ||
+              (curr.notice != null && prev.notice != curr.notice),
+          listener: (context, state) {
+            if (state.actionError != null) CustomSnackBar.error(context, state.actionError!);
+            if (state.notice != null) CustomSnackBar.info(context, state.notice!);
+          },
+          builder: (context, state) {
+            final order = state.order;
 
-          if (state.isLoading && order == null) {
-            return const Center(child: CircularProgressIndicator(color: AppColors.primary));
-          }
-          if (order == null) {
-            return MessageState(
-              icon: Icons.error_outline_rounded,
-              title: 'Something went wrong',
-              message: state.loadError ?? 'Order not found',
-              actionLabel: 'Retry',
-              onAction: () => context.read<OrderDetailsCubit>().fetchOrder(),
-            );
-          }
-          return _Content(order: order, isCancelling: state.isCancelling);
-        },
-      ),
+            if (state.isLoading && order == null) {
+              return const Center(child: CircularProgressIndicator(color: AppColors.primary));
+            }
+            if (order == null) {
+              return MessageState(
+                icon: Icons.error_outline_rounded,
+                title: 'Something went wrong',
+                message: state.loadError ?? 'Order not found',
+                actionLabel: 'Retry',
+                onAction: () => context.read<OrderDetailsCubit>().fetchOrder(),
+              );
+            }
+            return _Content(order: order, isCancelling: state.isCancelling);
+          },
+        ),
       ),
     );
   }
@@ -86,7 +86,10 @@ class _Content extends StatelessWidget {
         title: const Text('Cancel order'),
         content: Text('Cancel order #${order.orderNumber}? This cannot be undone.'),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Keep order')),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Keep order'),
+          ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             child: const Text('Cancel order', style: TextStyle(color: AppColors.error)),
@@ -125,11 +128,7 @@ class _Content extends StatelessWidget {
             children: [
               CustomText(text: order.addressLabel, style: AppTextStyles.titleSmall),
               const Gap(4),
-              CustomText(
-                text: order.addressFull,
-                maxLines: 3,
-                style: AppTextStyles.bodyMedium,
-              ),
+              CustomText(text: order.addressFull, maxLines: 3, style: AppTextStyles.bodyMedium),
               if (order.addressDetails.isNotEmpty) ...[
                 const Gap(4),
                 CustomText(text: order.addressDetails, style: AppTextStyles.bodySmall),
@@ -224,10 +223,7 @@ class _Card extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(16)),
       child: child,
     );
   }

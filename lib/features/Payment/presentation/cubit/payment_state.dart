@@ -1,23 +1,6 @@
 part of 'payment_cubit.dart';
 
-enum PaymentFlowStatus {
-  /// Asking the server for a checkout session.
-  creating,
-
-  /// Paymob page is on screen.
-  awaiting,
-
-  /// Customer came back: waiting for the webhook to update the order.
-  verifying,
-  paid,
-  failed,
-
-  /// The webhook has not arrived yet; the order will update on its own.
-  timeout,
-
-  /// The checkout session could not be created.
-  error,
-}
+enum PaymentFlowStatus { creating, awaiting, verifying, paid, failed, timeout, error }
 
 class PaymentState {
   const PaymentState({
@@ -27,7 +10,6 @@ class PaymentState {
     this.errorMessage,
   });
 
-  /// Latest known version of the order.
   final OrderModel order;
   final PaymentFlowStatus status;
   final PaymentSession? session;

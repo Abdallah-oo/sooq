@@ -1,8 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-/// Calls [onResume] when the app comes back to the foreground.
-/// Realtime connections can drop while the app is in the background, so
-/// screens that show live data reload once when the user returns.
 class ResumeRefresh extends StatefulWidget {
   const ResumeRefresh({super.key, required this.onResume, required this.child});
 
@@ -34,3 +31,4 @@ class _ResumeRefreshState extends State<ResumeRefresh> with WidgetsBindingObserv
   @override
   Widget build(BuildContext context) => widget.child;
 }
+ 

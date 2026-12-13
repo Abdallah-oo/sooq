@@ -23,7 +23,6 @@ class CartViewBody extends StatelessWidget {
               Expanded(
                 child: Stack(
                   children: [
-                    // ── Scrollable item list ──
                     ListView.separated(
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 230),
                       itemCount: state.items.length,
@@ -34,7 +33,6 @@ class CartViewBody extends StatelessWidget {
                       },
                     ),
 
-                    // ── Pinned summary sheet ──
                     const Positioned(
                       left: 0,
                       right: 0,

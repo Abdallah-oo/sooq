@@ -9,9 +9,7 @@ import 'package:sooq/core/utils/custom_button.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 import 'package:sooq/core/utils/money.dart';
 import 'package:sooq/features/Cart/presentation/cubits/cart_cubit.dart';
-
-/// Pinned bottom sheet of the cart. Delivery fee and promo codes are priced
-/// by the server on the checkout screen, so this only shows the subtotal.
+ 
 class CartSummarySheet extends StatelessWidget {
   const CartSummarySheet({super.key});
 

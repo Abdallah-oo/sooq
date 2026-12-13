@@ -9,12 +9,10 @@ class FavoritesCubit extends Cubit<FavoritesState> {
 
   final FavoritesRepository _repository;
 
-  /// The canonical insertion-order list — never sorted.
   final List<ProductModel> _baseOrder = [];
 
   bool _isToggling = false;
 
-  // ── Load from persistence on app start ──
   Future<void> init() async {
     final saved = await _repository.loadFavorites();
     _baseOrder
@@ -23,7 +21,6 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     _applySortAndEmit(FavoritesSort.dateAdded, FavoritesStatus.ready);
   }
 
-  // ── Toggle favorite / unfavorite ──
   Future<void> toggleFavorite(ProductModel product) async {
     if (_isToggling) return;
     _isToggling = true;
@@ -33,7 +30,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
       if (exists) {
         _baseOrder.removeWhere((p) => p.id == product.id);
       } else {
-        _baseOrder.insert(0, product); // newest first in base order
+        _baseOrder.insert(0, product);
       }
 
       _applySortAndEmit(state.sort, FavoritesStatus.ready);
@@ -43,33 +40,29 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     }
   }
 
-  // ── Change sort ──
   void changeSort(FavoritesSort sort) {
     if (sort == state.sort) return;
     _applySortAndEmit(sort, FavoritesStatus.ready);
   }
 
-  // ── Remove one (called from Dismissible) ──
   Future<void> remove(ProductModel product) async {
     _baseOrder.removeWhere((p) => p.id == product.id);
     _applySortAndEmit(state.sort, FavoritesStatus.ready);
     await _repository.saveFavorites(_baseOrder);
   }
 
-  // ── Clear all ──
   Future<void> clearAll() async {
     _baseOrder.clear();
     emit(state.copyWith(favorites: [], status: FavoritesStatus.ready));
     await _repository.clearFavorites();
   }
 
-  // ── Internal: sort _baseOrder copy and emit ──
   void _applySortAndEmit(FavoritesSort sort, FavoritesStatus status) {
     final sorted = List<ProductModel>.from(_baseOrder);
 
     switch (sort) {
       case FavoritesSort.dateAdded:
-        break; // already in insertion order
+        break;
       case FavoritesSort.nameAZ:
         sorted.sort((a, b) => a.name.compareTo(b.name));
         break;

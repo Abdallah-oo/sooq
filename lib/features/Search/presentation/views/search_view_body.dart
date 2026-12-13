@@ -18,10 +18,10 @@ class SearchViewBody extends StatelessWidget {
     return SafeArea(
       child: Column(
         children: [
-          // ── Search bar always visible at top ──
+          //  Search bar always visible at top
           const SearchBarField(),
 
-          // ── Body switches between 4 states ──
+          // Body switches between 4 states
           Expanded(
             child: BlocBuilder<SearchCubit, SearchState>(
               buildWhen: (prev, curr) => prev.status != curr.status,
@@ -58,7 +58,7 @@ class SearchViewBody extends StatelessWidget {
   }
 }
 
-// ── Subtle shimmer-style loading indicator ──
+//Subtle shimmer-style loading indicator
 class _LoadingBody extends StatelessWidget {
   const _LoadingBody({super.key});
 
@@ -180,7 +180,7 @@ class _ErrorBody extends StatelessWidget {
             style: AppTextStyles.bodyMedium,
             align: TextAlign.center,
           ),
-        
+
         ],
       ),
     );

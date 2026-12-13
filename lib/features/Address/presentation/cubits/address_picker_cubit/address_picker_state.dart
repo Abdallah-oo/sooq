@@ -11,8 +11,6 @@ class AddressPickerState {
 
   /// Center of the map = the delivery point.
   final LatLng center;
-
-  /// Reverse-geocoded address of [center] (null while loading or on failure).
   final String? address;
   final bool isResolving;
   final bool isLocating;

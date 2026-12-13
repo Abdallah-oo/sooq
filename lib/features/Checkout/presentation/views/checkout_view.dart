@@ -48,10 +48,8 @@ class CheckoutView extends StatelessWidget {
         listener: (context, state) {
           final order = state.placedOrder;
           if (order != null) {
-            // The order exists server-side now, so the cart is done either way.
-            context.read<CartCubit>().clearCart();
-            // Card / wallet orders go to the payment screen first.
-            context.pushReplacement(
+             context.read<CartCubit>().clearCart();
+             context.pushReplacement(
               order.paymentMethod.isOnline ? Routes.payment : Routes.orderSuccess,
               extra: order,
             );

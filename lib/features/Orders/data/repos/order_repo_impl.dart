@@ -17,7 +17,6 @@ class OrderRepoImpl implements OrderRepo {
   static const String _ordersWithItems = '*, order_items(*)';
   static const String _orderWithHistory = '*, order_items(*), order_status_history(*)';
 
-  /// Only ids and quantities leave the device: prices are decided by the server.
   List<Map<String, dynamic>> _payload(List<CartItem> items) => [
     for (final item in items) {'product_id': item.product.id, 'quantity': item.quantity},
   ];
@@ -88,11 +87,7 @@ class OrderRepoImpl implements OrderRepo {
   @override
   Future<Either<SupabaseError, OrderModel>> getOrder(String id) async {
     try {
-      final row = await _client
-          .from(_ordersTable)
-          .select(_orderWithHistory)
-          .eq('id', id)
-          .single();
+      final row = await _client.from(_ordersTable).select(_orderWithHistory).eq('id', id).single();
       return Right(OrderModel.fromJson(row));
     } catch (e) {
       return Left(SupabaseErrorHandler.handleSupabaseError(e));
@@ -103,7 +98,6 @@ class OrderRepoImpl implements OrderRepo {
   Future<Either<SupabaseError, OrderModel>> cancelOrder(String id) async {
     try {
       await _client.rpc('cancel_order', params: {'p_order_id': id});
-      // cancel_order returns the order without items: reload the full order.
       return await getOrder(id);
     } catch (e) {
       return Left(SupabaseErrorHandler.handleSupabaseError(e));

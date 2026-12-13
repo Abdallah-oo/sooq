@@ -22,10 +22,8 @@ class CheckoutCubit extends Cubit<CheckoutState> {
   final OrderRepo _orderRepo;
   final AddressRepo _addressRepo;
 
-  /// Snapshot of the cart when checkout opened.
   final List<CartItem> _items;
 
-  /// Loads the default address and the server-priced quote in parallel.
   Future<void> init() async {
     emit(const CheckoutState());
 
@@ -49,7 +47,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       (list) => list,
     );
     final OrderQuote? quote = quoteResult.fold((_) => null, (q) => q);
-         if (isClosed) return;
+    if (isClosed) return;
 
     emit(
       CheckoutState(
@@ -104,7 +102,6 @@ class CheckoutCubit extends Cubit<CheckoutState> {
 
     await result.fold((e) async {
       emit(state.copyWith(isPlacing: false, placeError: e.message));
-      // Typical cause: prices changed. Show the customer the new totals.
       await _refreshQuote();
     }, (order) async => emit(state.copyWith(isPlacing: false, placedOrder: order)));
   }
@@ -112,8 +109,8 @@ class CheckoutCubit extends Cubit<CheckoutState> {
   Future<void> _refreshQuote() async {
     final result = await _orderRepo.quote(items: _items, promoCode: state.quote?.promoCode);
     result.fold(
-      (_) {}, // keep what is on screen; the next action will report the problem
-      // placeError is passed again because copyWith resets errors by default
+      (_) {},
+
       (quote) => emit(state.copyWith(quote: quote, placeError: state.placeError)),
     );
   }

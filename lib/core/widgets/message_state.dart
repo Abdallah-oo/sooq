@@ -4,8 +4,6 @@ import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/core/theme/app_text_styles.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 
-/// Centered icon + title + message (+ optional action).
-/// Used for empty lists and full-screen errors.
 class MessageState extends StatelessWidget {
   const MessageState({
     super.key,

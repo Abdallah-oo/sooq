@@ -9,8 +9,7 @@ class AddressesCubit extends Cubit<AddressesState> {
 
   final AddressRepo _repo;
 
-  /// [silent] keeps the current list on screen (pull-to-refresh, after
-  /// add / edit / delete) and reports failures as a transient `actionError`.
+
   Future<void> fetchAddresses({bool silent = false}) async {
     if (!silent) emit(state.copyWith(isLoading: true));
 
@@ -20,7 +19,7 @@ class AddressesCubit extends Cubit<AddressesState> {
         silent
             ? state.copyWith(isMutating: false, actionError: e.message, )
             : state.copyWith(isLoading: false, isMutating: false, loadError: e.message,
-                
+
               ),
       ),
       (list) => emit(state.copyWith(isLoading: false, isMutating: false, addresses: list, )),

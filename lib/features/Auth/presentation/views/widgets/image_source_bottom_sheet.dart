@@ -14,8 +14,7 @@ class ImageSourceBottomSheet extends StatelessWidget {
 
   final bool cropForProfile;
 
-  /// Helper ثابت لعرض الـ bottom sheet بطريقة منظمة
-  static Future<void> show(
+   static Future<void> show(
     BuildContext context, {
     required bool cropForProfile,
   }) {
@@ -103,9 +102,7 @@ class ImageSourceBottomSheet extends StatelessWidget {
   }
 }
 
-// ──────────────────────────────────────────────
-// Private Sub-Widgets
-// ──────────────────────────────────────────────
+ 
 
 class _SheetHandle extends StatelessWidget {
   @override

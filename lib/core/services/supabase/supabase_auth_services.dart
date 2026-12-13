@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-
 import 'package:sooq/core/services/supabase/errors/supabase_error.dart';
 import 'package:sooq/core/services/supabase/errors/supabase_error_handler.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -28,7 +27,6 @@ class AuthService {
       final res = await client.auth.signUp(
         email: email,
         password: password,
-        // Picked up by the `handle_new_user` DB trigger -> profiles.full_name
         data: {'full_name': name},
       );
       return res.user!;
@@ -75,7 +73,6 @@ class AuthService {
       }
 
       return SupabaseErrorHandler.handleSupabaseError(e.message);
-     
     } else if (e is SocketException) {
       return SupabaseError(message: 'No internet connection');
     } else if (e is TimeoutException) {

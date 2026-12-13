@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class OrderChange {
@@ -10,11 +9,7 @@ class OrderChange {
   final String? paymentStatus;
 }
 
-/// Pushes updates of the signed-in customer's orders (Supabase Realtime).
-///
-/// The channel opens when the first screen listens and closes when the last
-/// one stops, so nothing stays connected in the background. Realtime applies
-/// the table's RLS, so a customer only ever receives their own orders.
+
 class OrderRealtimeService {
   OrderRealtimeService(this._client) {
     _controller = StreamController<OrderChange>.broadcast(

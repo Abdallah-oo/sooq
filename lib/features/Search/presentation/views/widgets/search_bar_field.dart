@@ -20,8 +20,7 @@ class SearchBarField extends StatelessWidget {
         children: [
           const Gap(10),
 
-          // ── Text field ──
-          Expanded(
+           Expanded(
             child: Container(
               height: 50,
               decoration: BoxDecoration(
@@ -74,8 +73,7 @@ class SearchBarField extends StatelessWidget {
 
           const Gap(10),
 
-          //  Filter button with active badge
-          BlocBuilder<SearchCubit, SearchState>(
+           BlocBuilder<SearchCubit, SearchState>(
             buildWhen: (p, c) =>
                 p.filter.activeFilterCount != c.filter.activeFilterCount,
             builder: (context, state) {

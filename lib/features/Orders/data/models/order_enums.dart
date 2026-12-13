@@ -27,11 +27,8 @@ enum PaymentMethod {
   final String dbValue;
   final String label;
   final String description;
-
-  /// Paid through Paymob (card / wallet) instead of cash on delivery.
   final bool isOnline;
 
-  /// Paymob charges in EGP only, so online methods exist only in that currency.
   bool isAvailableIn(String currencyCode) => !isOnline || currencyCode.toUpperCase() == 'EGP';
 
   static PaymentMethod fromDb(String? value) => PaymentMethod.values.firstWhere(

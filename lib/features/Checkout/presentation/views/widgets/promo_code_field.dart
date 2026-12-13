@@ -3,8 +3,6 @@ import 'package:gap/gap.dart';
 import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/core/theme/app_text_styles.dart';
 
-/// Promo code input. The code is validated by the server (`quote_order`):
-/// this widget only collects the text and shows the result it is given.
 class PromoCodeField extends StatefulWidget {
   const PromoCodeField({
     super.key,
@@ -15,8 +13,7 @@ class PromoCodeField extends StatefulWidget {
     this.errorText,
   });
 
-  /// Code accepted by the server (null when none is applied).
-  final String? appliedCode;
+   final String? appliedCode;
   final bool isLoading;
   final String? errorText;
   final ValueChanged<String> onApply;

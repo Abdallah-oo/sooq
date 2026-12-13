@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:latlong2/latlong.dart';
@@ -15,26 +14,22 @@ class AddressPickerCubit extends Cubit<AddressPickerState> {
     required LocationService location,
     required GeocodingService geocoding,
     required LatLng initialCenter,
-  })  : _location = location,
-        _geocoding = geocoding,
-        super(AddressPickerState(center: initialCenter));
+  }) : _location = location,
+       _geocoding = geocoding,
+       super(AddressPickerState(center: initialCenter));
 
   final LocationService _location;
   final GeocodingService _geocoding;
 
   Timer? _debounce;
 
-  /// Point whose request is currently running (null when idle).
   LatLng? _inFlight;
 
-  /// Increments on every request so a slow, outdated response can never
-  /// overwrite the address of the point the user is looking at now.
   int _requestId = 0;
 
-  /// Called on every camera change. Reverse-geocodes once the map settles.
   void onCameraMoved(LatLng center) {
     final isSettled = !state.isResolving && state.address != null && _isSame(center, state.center);
-    if (isSettled) return; // duplicate event from a programmatic move
+    if (isSettled) return;
 
     if (!state.isResolving) emit(state.copyWith(isResolving: true));
 
@@ -45,11 +40,9 @@ class AddressPickerCubit extends Cubit<AddressPickerState> {
   Future<void> retry() => _resolve(state.center);
 
   Future<void> _resolve(LatLng center) async {
-    // Same point already being requested: its response will finish the job.
     if (_isSame(center, _inFlight)) return;
 
-    // Moved away and came back to an already resolved point: no request needed.
-    if (state.address != null && _isSame(center, state.center)) {
+     if (state.address != null && _isSame(center, state.center)) {
       emit(state.copyWith(isResolving: false));
       return;
     }
@@ -70,7 +63,6 @@ class AddressPickerCubit extends Cubit<AddressPickerState> {
     );
   }
 
-  /// Returns the GPS position (or why it failed) so the view can move the map.
   Future<Either<MapFailure, LatLng>> locateMe() async {
     if (state.isLocating) {
       return const Left(MapFailure(MapFailureType.unknown, 'Already locating'));
@@ -85,7 +77,6 @@ class AddressPickerCubit extends Cubit<AddressPickerState> {
 
   Future<void> openAppSettings() => _location.openAppSettings();
 
-  /// ~1 m tolerance.
   bool _isSame(LatLng a, LatLng? b) {
     if (b == null) return false;
     return (a.latitude - b.latitude).abs() < 1e-5 && (a.longitude - b.longitude).abs() < 1e-5;

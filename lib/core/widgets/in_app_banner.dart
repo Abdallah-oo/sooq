@@ -1,18 +1,11 @@
 import 'dart:async';
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:sooq/core/theme/app_colors.dart';
 import 'package:sooq/core/theme/app_text_styles.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 
-/// Glass banner at the TOP of the screen for push notifications that arrive
-/// while the app is open (the system shows nothing in that case).
-///
-/// Tap = run [onTap]; swipe up or the close button = dismiss; it also hides
-/// itself after a few seconds. Only one banner is visible at a time, and it
-/// does not touch the snackbars.
 abstract final class InAppBanner {
   static OverlayEntry? _entry;
   static GlobalKey<_BannerCardState>? _key;
@@ -26,7 +19,7 @@ abstract final class InAppBanner {
     VoidCallback? onTap,
     Duration duration = const Duration(seconds: 5),
   }) {
-    _removeNow(); // a newer notification replaces the previous one
+    _removeNow();
 
     final key = GlobalKey<_BannerCardState>();
     final entry = OverlayEntry(
@@ -112,16 +105,14 @@ class _BannerCardState extends State<_BannerCard> with SingleTickerProviderState
     reverseDuration: const Duration(milliseconds: 260),
   );
 
-  late final Animation<Offset> _slide = Tween<Offset>(
-    begin: const Offset(0, -1.4),
-    end: Offset.zero,
-  ).animate(
-    CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-      reverseCurve: Curves.easeInCubic,
-    ),
-  );
+  late final Animation<Offset> _slide =
+      Tween<Offset>(begin: const Offset(0, -1.4), end: Offset.zero).animate(
+        CurvedAnimation(
+          parent: _controller,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        ),
+      );
 
   late final Animation<double> _fade = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
 

@@ -1,12 +1,9 @@
 import 'dart:async';
 import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:sooq/core/services/supabase/errors/supabase_error.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseErrorHandler {
-  /// Codes raised by the SQL functions (see supabase/migrations) -> user messages.
   static const Map<String, String> _businessMessages = {
     'NOT_AUTHENTICATED': 'Please login first',
     'EMPTY_CART': 'Your cart is empty',
@@ -50,9 +47,7 @@ class SupabaseErrorHandler {
       return SupabaseError(message: e.message);
     }
 
-    // Edge Functions answer errors as { "error": "CODE" } (see supabase/functions).
     if (e is FunctionException) {
-      debugPrint('FunctionException(${e.status}): ${e.details}');
       final details = e.details;
       final code = details is Map ? details['error'] : null;
       return SupabaseError(
@@ -61,8 +56,6 @@ class SupabaseErrorHandler {
     }
 
     if (e is PostgrestException) {
-      debugPrint('PostgrestException(${e.code}): ${e.message}');
-
       switch (e.code) {
         case '42501': // RLS / permission denied
           return SupabaseError(message: 'You are not allowed to do this action');
@@ -95,5 +88,4 @@ class SupabaseErrorHandler {
 
     return SupabaseError(message: 'Unexpected error occurred');
   }
-
 }

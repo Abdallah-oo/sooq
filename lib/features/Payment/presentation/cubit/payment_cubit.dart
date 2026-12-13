@@ -20,13 +20,10 @@ class PaymentCubit extends Cubit<PaymentState> {
 
   final PaymentRepo _paymentRepo;
   final OrderRepo _orderRepo;
-
-  /// How often / how many times the order is re-read while waiting for the webhook.
-  final Duration pollInterval;
+   final Duration pollInterval;
   final int maxPolls;
 
-  /// Creates a checkout session (also used by "Try again").
-  Future<void> start() async {
+   Future<void> start() async {
     emit(state.copyWith(status: PaymentFlowStatus.creating));
 
     final result = await _paymentRepo.createSession(state.order.id);
@@ -38,16 +35,10 @@ class PaymentCubit extends Cubit<PaymentState> {
     );
   }
 
-  /// The customer finished (or closed) the Paymob page.
-  ///
-  /// The redirect itself proves nothing: the truth is `orders.payment_status`,
-  /// which only the signed webhook can change. So we poll the order.
+
   Future<void> onPaymentReturn() async {
     if (state.status != PaymentFlowStatus.awaiting) return;
     emit(state.copyWith(status: PaymentFlowStatus.verifying));
-
-    // A previous attempt may have left the order "failed": that old value must
-    // not be mistaken for the result of THIS attempt.
     final failedBefore = state.order.paymentStatus == PaymentStatus.failed;
     var stillFailed = false;
 

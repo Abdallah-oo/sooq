@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
@@ -9,15 +8,10 @@ import 'package:sooq/core/config/map_config.dart';
 import 'package:sooq/features/Address/data/services/map_failure.dart';
 
 abstract interface class GeocodingService {
-  /// Human readable address for a coordinate.
-  Future<Either<MapFailure, String>> reverseGeocode(LatLng point);
+   Future<Either<MapFailure, String>> reverseGeocode(LatLng point);
 }
 
-/// OpenStreetMap Nominatim implementation.
-///
-/// Usage policy: max ~1 request/second and a valid User-Agent. The picker
-/// debounces camera movement to stay within that. For production traffic use
-/// a paid / self-hosted geocoder and swap this class only.
+
 class NominatimGeocodingService implements GeocodingService {
   NominatimGeocodingService({http.Client? client}) : _client = client ?? http.Client();
 
@@ -64,8 +58,7 @@ class NominatimGeocodingService implements GeocodingService {
     }
   }
 
-  /// "Street, Neighbourhood, City, Governorate" — falls back to display_name.
-  String _format(Map<String, dynamic> json) {
+   String _format(Map<String, dynamic> json) {
     final address = (json['address'] as Map?)?.cast<String, dynamic>() ?? const <String, dynamic>{};
 
     String? pick(List<String> keys) {

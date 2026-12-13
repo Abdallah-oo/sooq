@@ -5,8 +5,7 @@ import 'package:sooq/core/theme/app_text_styles.dart';
 import 'package:sooq/core/utils/custom_text.dart';
 import 'package:sooq/core/utils/money.dart';
 
-/// Subtotal / discount / delivery / total card. Shared by checkout and order details.
-class PriceBreakdown extends StatelessWidget {
+ class PriceBreakdown extends StatelessWidget {
   const PriceBreakdown({
     super.key,
     required this.subtotal,
@@ -23,8 +22,7 @@ class PriceBreakdown extends StatelessWidget {
   final double deliveryFee;
   final double total;
 
-  /// When > 0 a "add X more for free delivery" hint is shown.
-  final double remainingForFreeDelivery;
+   final double remainingForFreeDelivery;
 
   String get _percentLabel => discountPercent % 1 == 0
       ? discountPercent.toInt().toString()

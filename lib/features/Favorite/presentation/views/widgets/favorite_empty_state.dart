@@ -39,18 +39,15 @@ class _FavoritesEmptyStateState extends State<FavoritesEmptyState>
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // ── Decorative background hearts ──
-        Positioned.fill(child: CustomPaint(painter: _HeartPatternPainter())),
+         Positioned.fill(child: CustomPaint(painter: _HeartPatternPainter())),
 
-        // ── Foreground content ──
-        Center(
+         Center(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 40),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Pulsing heart
-                AnimatedBuilder(
+                 AnimatedBuilder(
                   animation: _pulse,
                   builder: (_, __) => Transform.scale(
                     scale: _pulse.value,
@@ -97,8 +94,7 @@ class _FavoritesEmptyStateState extends State<FavoritesEmptyState>
   }
 }
 
-// ── CustomPainter: decorative scattered hollow hearts ──
-class _HeartPatternPainter extends CustomPainter {
+ class _HeartPatternPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()

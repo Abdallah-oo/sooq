@@ -14,8 +14,7 @@ class SignupViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //    CupertinoActivityIndicator(color: Colors.white, radius: 15),
-    return MultiBlocListener(
+     return MultiBlocListener(
       listeners: [
         BlocListener<PickImageCubit, PickImageState>(
           listener: (context, state) {
@@ -30,12 +29,8 @@ class SignupViewBody extends StatelessWidget {
               CustomSnackBar.error(context, state.errorMessage ?? '');
             }
             if (state.status == AuthStatus.success) {
-              CustomSnackBar.success(
-                context,
-                'Successfully Registered , you can login now',
-              );
+              CustomSnackBar.success(context, 'Successfully Registered , you can login now');
               context.pop();
-         
             }
           },
         ),

@@ -29,7 +29,7 @@ class ProductsSection extends StatelessWidget {
     final category = categories[index];
 
     return BlocProvider(
-      key: ValueKey(category.id), // تغيير الكاتيجوري = cubit جديد، والقديم بيتقفل
+      key: ValueKey(category.id), // change category cause killed old cubit and create new one
       create: (_) =>
           FetchCategoryProductsCubit(repo: getIt<CategoryProductsRepo>(), categoryId: category.id)
             ..fetchCategoryProducts(),
