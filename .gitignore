@@ -43,6 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
-lib/core/supabase/supabase_constants.dart
+/lib/core/services/supabase/supabase_constants.dart
 /SOOQ_CONTEXT.md
 
