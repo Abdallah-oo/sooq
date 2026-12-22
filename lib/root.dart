@@ -46,6 +46,7 @@ class _RootState extends State<Root> {
     return Scaffold(
       extendBody: true,
       body: SafeArea(
+        top: false,
         child: Stack(
           children: [
             IndexedStack(index: currentIndex, children: pages),
@@ -56,7 +57,7 @@ class _RootState extends State<Root> {
               child: _ModernNavBar(currentIndex: currentIndex, items: items, onTap: onTap),
             ),
           ],
-        ),
+        ), 
       ),
     );
   }
