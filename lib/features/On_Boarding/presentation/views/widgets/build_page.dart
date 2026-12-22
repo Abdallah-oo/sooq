@@ -34,7 +34,7 @@ class BuildPage extends StatelessWidget {
             builder: (context, double value, child) {
               return Transform.scale(
                 scale: value,
-                child: Image(image: images[index] as AssetImage),
+                child: Image(image: images[index] as AssetImage,fit: BoxFit.cover,),
               );
             },
           ),
