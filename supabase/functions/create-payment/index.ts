@@ -9,10 +9,11 @@
 //   PAYMOB_CARD_INTEGRATION_ID, PAYMOB_WALLET_INTEGRATION_ID
 // Optional: PAYMOB_BASE_URL (default https://accept.paymob.com),
 //           PAYMOB_RETURN_URL (default https://sooq.app/payment-return)
-// Provided by Supabase automatically: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
+// Provided by Supabase automatically: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEYS, SUPABASE_SECRET_KEYS
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders, json } from '../_shared/cors.ts';
+import { getPublishableKey, getSecretKey } from '../_shared/keys.ts';
 import {
   buildCheckoutUrl,
   createIntention,
@@ -26,8 +27,8 @@ const DEFAULT_RETURN_URL = 'https://sooq.app/payment-return';
 
 function readEnv() {
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const anonKey = getPublishableKey();
+  const serviceKey = getSecretKey();
   const secretKey = Deno.env.get('PAYMOB_SECRET_KEY');
   const publicKey = Deno.env.get('PAYMOB_PUBLIC_KEY');
   const cardIntegrationId = Deno.env.get('PAYMOB_CARD_INTEGRATION_ID');
