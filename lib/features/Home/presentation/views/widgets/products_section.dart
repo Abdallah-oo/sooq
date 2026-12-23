@@ -33,12 +33,12 @@ class ProductsSection extends StatelessWidget {
       create: (_) =>
           FetchCategoryProductsCubit(repo: getIt<CategoryProductsRepo>(), categoryId: category.id)
             ..fetchCategoryProducts(),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(left: 16),
+            child: Row(
               children: [
                 CustomText(text: category.name, style: AppTextStyles.titleMedium),
                 const Spacer(),
@@ -55,10 +55,10 @@ class ProductsSection extends StatelessWidget {
                 const Gap(5),
               ],
             ),
-            const Gap(12),
-            const _ProductsList(),
-          ],
-        ),
+          ),
+          const Gap(12),
+          const _ProductsList(),
+        ],
       ),
     );
   }
@@ -91,7 +91,7 @@ class _ProductsList extends StatelessWidget {
         } else {
           return SizedBox(
             height: context.screenHeight * 0.28,
-            child: const _LoadingHomeBooksState(),
+            child: const _LoadingHomeProductsState(),
           );
         }
       },
@@ -148,7 +148,10 @@ class _BuildProductsListState extends State<_BuildProductsList> {
           if (index >= widget.products.length) {
             return _buildTrailingItem(context.read<FetchCategoryProductsCubit>());
           }
-          return ProductCard(product: widget.products[index]);
+          return Padding(
+            padding: index == 0 ? const EdgeInsets.only(left: 16) : const EdgeInsets.all(0),
+            child: ProductCard(product: widget.products[index]),
+          );
         },
       ),
     );
@@ -235,8 +238,8 @@ class _FetchProductsRetryButton extends StatelessWidget {
   }
 }
 
-class _LoadingHomeBooksState extends StatelessWidget {
-  const _LoadingHomeBooksState();
+class _LoadingHomeProductsState extends StatelessWidget {
+  const _LoadingHomeProductsState();
 
   @override
   Widget build(BuildContext context) {

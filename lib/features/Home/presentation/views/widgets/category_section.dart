@@ -14,18 +14,21 @@ class CategorySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const CustomText(text: 'Categories', style: AppTextStyles.titleMedium),
-          const Gap(16),
-          BlocBuilder<CategoryCubit, CategoryState>(
-            builder: (context, state) {
-              final categories = context.select((HomeCubit c) => c.state.categories);
-              return SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(left:16),
+          child: CustomText(text: 'Categories', style: AppTextStyles.titleMedium),
+        ),
+        const Gap(16),
+        BlocBuilder<CategoryCubit, CategoryState>(
+          builder: (context, state) {
+            final categories = context.select((HomeCubit c) => c.state.categories);
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Padding(
+               padding: const EdgeInsets.only(left:16),
                 child: Row(
                   children: List.generate(
                     categories.length,
@@ -36,11 +39,11 @@ class CategorySection extends StatelessWidget {
                     ),
                   ),
                 ),
-              );
-            },
-          ),
-        ],
-      ),
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 }
