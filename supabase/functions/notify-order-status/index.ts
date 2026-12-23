@@ -8,10 +8,11 @@
 // Secrets (supabase secrets set ...):
 //   ORDER_WEBHOOK_SECRET        same value as the vault secret `order_webhook_secret`
 //   FCM_SERVICE_ACCOUNT_JSON    the whole service-account key file from Firebase
-// Provided by Supabase: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+// Provided by Supabase: SUPABASE_URL, SUPABASE_SECRET_KEYS
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { json } from '../_shared/cors.ts';
+import { getSecretKey } from '../_shared/keys.ts';
 import {
   buildFcmMessage,
   composeNotification,
@@ -25,12 +26,13 @@ import {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 Deno.serve(async (req: Request) => {
+  console.log('notify-order-status: request received');
   if (req.method !== 'POST') return json({ error: 'METHOD_NOT_ALLOWED' }, 405);
 
   const webhookSecret = Deno.env.get('ORDER_WEBHOOK_SECRET');
   const serviceAccountJson = Deno.env.get('FCM_SERVICE_ACCOUNT_JSON');
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const serviceKey = getSecretKey();
   if (!webhookSecret || !serviceAccountJson || !supabaseUrl || !serviceKey) {
     console.error('notify-order-status: missing environment variables');
     return json({ error: 'SERVER_MISCONFIGURED' }, 500);

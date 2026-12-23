@@ -10,10 +10,11 @@
 // retries and duplicate callbacks are safe.
 //
 // Secrets: PAYMOB_HMAC_SECRET
-// Provided by Supabase: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+// Provided by Supabase: SUPABASE_URL, SUPABASE_SECRET_KEYS
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { json } from '../_shared/cors.ts';
+import { getSecretKey } from '../_shared/keys.ts';
 import {
   buildHmacString,
   classifyTransaction,
@@ -27,7 +28,7 @@ Deno.serve(async (req: Request) => {
 
   const hmacSecret = Deno.env.get('PAYMOB_HMAC_SECRET');
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const serviceKey = getSecretKey();
   if (!hmacSecret || !supabaseUrl || !serviceKey) {
     console.error('paymob-webhook: missing environment variables');
     return json({ error: 'SERVER_MISCONFIGURED' }, 500);
