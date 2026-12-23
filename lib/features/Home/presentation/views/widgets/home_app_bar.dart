@@ -6,11 +6,11 @@ import 'package:sooq/features/Home/presentation/views/widgets/delivery_address_b
  class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({super.key});
 
-  static const  _barHight= 120.0;
+  static const  _barHight= 70.0;
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      actionsPadding: const EdgeInsets.only(top: 40),
+      actionsPadding: const EdgeInsets.only(top: 0),
       automaticallyImplyLeading: false,
       backgroundColor: AppColors.background,
       surfaceTintColor: Colors.transparent,
@@ -18,7 +18,7 @@ import 'package:sooq/features/Home/presentation/views/widgets/delivery_address_b
       elevation: 0,
       scrolledUnderElevation: 0,
       titleSpacing: 16,
-      title: const Padding(padding:  EdgeInsets.only(top: 40), child: DeliveryAddressButton()),
+      title: const Padding(padding:  EdgeInsets.only(top: 0), child: DeliveryAddressButton()),
       actions: const [CartIconButton(), SizedBox(width: 16)],
     );
   }
